@@ -689,6 +689,44 @@
     .sug-comment-row.from-author {
       border-left: 3px solid var(--accent);
     }
+    /* ▼▼▼ [기능 추가: 홈 화면 당일 생일자 강조 카드 스타일] 시작 ▼▼▼ */
+    .today-bday-banner {
+      width: 100%;
+      background: linear-gradient(135deg, var(--primary-soft), rgba(245, 158, 11, 0.15));
+      border: 1.5px solid var(--primary);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: var(--shadow);
+    }
+    .today-bday-banner .bday-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 3px;
+    }
+    .today-bday-banner .bday-names {
+      font-size: 17px;
+      font-weight: 900;
+      color: var(--text);
+      line-height: 1.35;
+      word-break: keep-all;
+    }
+    .today-bday-banner .bday-sub {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .today-bday-icon {
+      font-size: 30px;
+      flex-shrink: 0;
+      line-height: 1;
+    }
+    /* ▲▲▲ [기능 추가: 홈 화면 당일 생일자 강조 카드 스타일] 끝 ▲▲▲ */
   </style>
 </head>
 <body>
@@ -2295,8 +2333,11 @@
         welcomeBanner.style.display = 'none';
       }
 
-      // 이번 달 생일자 (일자순 정렬)
-      const curMonth = String(new Date().getMonth() + 1).padStart(2, '0');
+      /* ▼▼▼ [기능 추가: 홈 화면 당일 생일자 상단 강조 표시] 시작 ▼▼▼ */
+      const nowObj = new Date();
+      const curMonth = String(nowObj.getMonth() + 1).padStart(2, '0');
+      const curDay = nowObj.getDate();
+
       const bdays = STATE.members
         .filter(m => m['생년월일'] && String(m['생년월일']).includes(`-${curMonth}-`))
         .sort((a, b) => {
@@ -2304,9 +2345,38 @@
           const dayB = Number(String(b['생년월일']).split('-')[2]) || 0;
           return dayA !== dayB ? dayA - dayB : String(a['이름']).localeCompare(String(b['이름']), 'ko');
         });
-      document.getElementById('homeBirthdays').innerHTML = bdays.length
-        ? bdays.map(b => `<span class="badge b-amber">🎂 ${b['이름']} (${b['목장']} · ${b['생년월일'].slice(5)})</span>`).join('')
-        : '<span style="color:var(--text-muted); font-size:13px;">이번 달 생일자가 없습니다.</span>';
+
+      const todayBdays = bdays.filter(b => (Number(String(b['생년월일']).split('-')[2]) || 0) === curDay);
+      const bdayBox = document.getElementById('homeBirthdays');
+
+      if (!bdays.length) {
+        bdayBox.innerHTML = '<span style="color:var(--text-muted); font-size:13px;">이번 달 생일자가 없습니다.</span>';
+      } else {
+        // 당일 생일자가 있을 때만 상단 강조 카드 생성 (없으면 빈 문자열)
+        const todayBannerHtml = todayBdays.length > 0
+          ? `
+            <div class="today-bday-banner">
+              <div>
+                <div class="bday-title">🎉 TODAY · 오늘(${Number(curMonth)}월 ${curDay}일) 생일을 축하합니다!</div>
+                <div class="bday-names">
+                  ${todayBdays.map(b => `${b['이름']} <span class="bday-sub">(${b['목장']})</span>`).join(', ')}
+                </div>
+              </div>
+              <div class="today-bday-icon">🎂</div>
+            </div>
+          `
+          : '';
+
+        const monthBadgesHtml = bdays.map(b => {
+          const isToday = (Number(String(b['생년월일']).split('-')[2]) || 0) === curDay;
+          return isToday
+            ? `<span class="badge b-amber" style="border:1.5px solid var(--primary); font-weight:800;">🎂 ${b['이름']} (${b['목장']} · ${b['생년월일'].slice(5)})</span>`
+            : `<span class="badge b-amber">🎂 ${b['이름']} (${b['목장']} · ${b['생년월일'].slice(5)})</span>`;
+        }).join('');
+
+        bdayBox.innerHTML = todayBannerHtml + monthBadgesHtml;
+      }
+      /* ▲▲▲ [기능 추가: 홈 화면 당일 생일자 상단 강조 표시] 끝 ▲▲▲ */
 
       // 최신 주보 및 광고 한 줄 요약
       const latestBul = STATE.bulletins[0];
@@ -2316,7 +2386,7 @@
       if (latestAd) previewHtml += `<div>📢 <strong>최신 광고:</strong> [${latestAd['말머리']}] ${latestAd['제목']}</div>`;
       document.getElementById('homeNewsPreview').innerHTML = previewHtml || '<span style="color:var(--text-muted); font-size:13px;">등록된 최신 소식이 없습니다.</span>';
     }
-
+    
     /* ==================== [JS 14. 명단 정렬 및 목장 필터 옵션 세팅] ==================== */
     function sortMembersByRoleAndName(list) {
       const roleOrder = { '담당목사': 0, '디렉터': 1, '목자': 2, '준목자': 3, '목원': 4, '새가족': 5 };
