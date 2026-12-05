@@ -2724,53 +2724,78 @@
     };
     
     /* ==================== [JS 18. 공동체 달력 렌더링 및 기간 일정 연결 바] ==================== */
-    /* ▼▼▼ [기능 추가: 대한민국 공휴일 API 연동 및 로컬 캐싱] 시작 ▼▼▼ */
-    const HOLIDAY_API_KEY = 'e710120ecb1cecd781bb7efb2294103e8e6815ac0d711c3518d63b9cf22ba67a'; // 공공데이터포털 Encoding 인증키
-    const HOLIDAY_CACHE = {}; // 메모리 캐시: { '2026': { '2026-01-01': '신정', ... } }
+    /* ▼▼▼ [기능 추가: 대한민국 공휴일 API 연동 및 로컬 캐싱 (디버깅·자동키보정 포함)] 시작 ▼▼▼ */
+    const HOLIDAY_API_KEY = '여기에_발급받은_인증키_입력'; // Encoding 또는 Decoding 키 모두 가능
+    const HOLIDAY_CACHE = {};
 
     async function loadKoreanHolidays(year) {
       const y = String(year);
-      if (HOLIDAY_CACHE[y]) return HOLIDAY_CACHE[y];
+      if (HOLIDAY_CACHE[y] && Object.keys(HOLIDAY_CACHE[y]).length > 0) {
+        return HOLIDAY_CACHE[y];
+      }
 
       const cacheKey = `vv_holidays_${y}`;
       try {
         const saved = JSON.parse(localStorage.getItem(cacheKey) || 'null');
-        if (saved && saved.data && (Date.now() - saved.savedAt < 30 * 24 * 60 * 60 * 1000)) {
+        // 빈 객체({})가 잘못 캐싱된 경우는 무시하고 재조회
+        if (saved && saved.data && Object.keys(saved.data).length > 0 && (Date.now() - saved.savedAt < 30 * 24 * 60 * 60 * 1000)) {
           HOLIDAY_CACHE[y] = saved.data;
           return saved.data;
         }
       } catch (e) {}
 
-      if (!HOLIDAY_API_KEY || HOLIDAY_API_KEY === 'e710120ecb1cecd781bb7efb2294103e8e6815ac0d711c3518d63b9cf22ba67a') {
+      if (!HOLIDAY_API_KEY || HOLIDAY_API_KEY.includes('YOUR_DATA_GO_KR') || HOLIDAY_API_KEY.includes('여기에_발급받은')) {
+        console.warn('[공휴일 API] 인증키가 입력되지 않았습니다.');
         return {};
       }
 
+      // 이미 %가 포함된 Encoding 키면 그대로 쓰고, 아니면 encodeURIComponent 처리
+      const safeKey = HOLIDAY_API_KEY.includes('%') ? HOLIDAY_API_KEY : encodeURIComponent(HOLIDAY_API_KEY);
+      const url = `https://apis.data.go.kr/B090041/openapi/service/SpcdeInfoService/getRestDeInfo?serviceKey=${safeKey}&solYear=${y}&numOfRows=100&_type=json`;
+
       try {
-        const url = `https://apis.data.go.kr/B090041/openapi/service/SpcdeInfoService/getRestDeInfo?serviceKey=${HOLIDAY_API_KEY}&solYear=${y}&numOfRows=100&_type=json`;
         const res = await fetch(url);
-        const json = await res.json();
+        const rawText = await res.text();
+
+        // 공공데이터포털은 키 오류 시 JSON이 아닌 XML(<OpenAPI_ServiceResponse>)을 반환함
+        if (rawText.trim().startsWith('<')) {
+          console.error('[공휴일 API XML 오류 응답]:', rawText);
+          return {};
+        }
+
+        const json = JSON.parse(rawText);
+        const header = json?.response?.header;
+        if (header && header.resultCode !== '00') {
+          console.error('[공휴일 API 결과 오류]:', header.resultCode, header.resultMsg);
+          return {};
+        }
+
         const items = json?.response?.body?.items?.item;
         const list = Array.isArray(items) ? items : (items ? [items] : []);
 
         const map = {};
         list.forEach(item => {
           if (item.isHoliday === 'Y') {
-            const s = String(item.locdate); // 예: "20260301"
+            const s = String(item.locdate);
             const formatted = `${s.slice(0, 4)}-${s.slice(4, 6)}-${s.slice(6, 8)}`;
             map[formatted] = map[formatted] ? `${map[formatted]}, ${item.dateName}` : item.dateName;
           }
         });
 
-        HOLIDAY_CACHE[y] = map;
-        localStorage.setItem(cacheKey, JSON.stringify({ savedAt: Date.now(), data: map }));
+        console.log(`[공휴일 API] ${y}년 공휴일 ${Object.keys(map).length}건 로드 완료:`, map);
+
+        if (Object.keys(map).length > 0) {
+          HOLIDAY_CACHE[y] = map;
+          localStorage.setItem(cacheKey, JSON.stringify({ savedAt: Date.now(), data: map }));
+        }
         return map;
       } catch (err) {
-        console.warn('공휴일 API 조회 실패:', err);
+        console.error('[공휴일 API 네트워크/파싱 실패]:', err);
         return {};
       }
     }
-    /* ▲▲▲ [기능 추가: 대한민국 공휴일 API 연동 및 로컬 캐싱] 끝 ▲▲▲ */
-
+    /* ▲▲▲ [기능 추가: 대한민국 공휴일 API 연동 및 로컬 캐싱 (디버깅·자동키보정 포함)] 끝 ▲▲▲ */
+    
     window.changeMonth = function (delta) {
       STATE.calMonth += delta;
       if (STATE.calMonth < 0) { STATE.calMonth = 11; STATE.calYear--; }
