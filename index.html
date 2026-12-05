@@ -728,6 +728,9 @@
     }
     /* ▲▲▲ [기능 추가: 홈 화면 당일 생일자 강조 카드 스타일] 끝 ▲▲▲ */
   </style>
+  <!-- ▼▼▼ [기능 추가: 카카오 공유하기 SDK 로드] 시작 ▼▼▼ -->
+<script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.2/kakao.min.js" crossorigin="anonymous"></script>
+<!-- ▲▲▲ [기능 추가: 카카오 공유하기 SDK 로드] 끝 ▲▲▲ -->
 </head>
 <body>
   <!-- 상단 비동기 통신 로딩 바 -->
@@ -899,11 +902,16 @@
         <div class="cal-grid" id="calendarGrid"></div>
       </div>
 
-      <!-- 선택한 날짜 상세 일정 및 하루 일정 복사 -->
+      <!-- 선택한 날짜 상세 일정 및 하루 일정 복사 · 카톡 공유 -->
       <div class="card" id="calDayDetailCard">
-        <div class="card-header" style="margin-bottom:8px;">
+        <div class="card-header" style="margin-bottom:8px; gap:6px; flex-wrap:wrap;">
           <div class="card-title" id="calSelectedDateTitle">날짜를 선택해 주세요</div>
-          <button id="btnCopyDayAll" class="btn btn-outline btn-sm" style="display:none;" onclick="copySelectedDateAll()">📋 하루 일정 전체 복사</button>
+          <div style="display:flex; gap:6px; flex-shrink:0;">
+            <button type="button" id="btnCopyDayAll" class="btn btn-outline btn-sm" style="display:none;" onclick="copySelectedDateAll()">📋 하루 일정 전체 복사</button>
+            <!-- ▼▼▼ [기능 추가: 선택 날짜 하루 일정 카카오톡 공유 버튼] 시작 ▼▼▼ -->
+            <button type="button" id="btnKakaoDayAll" class="btn btn-outline btn-sm" style="display:none; background:#FEE500; color:#191919; border-color:#FEE500; font-weight:700;" onclick="shareSelectedDateToKakao()">💬 카톡 공유</button>
+            <!-- ▲▲▲ [기능 추가: 선택 날짜 하루 일정 카카오톡 공유 버튼] 끝 ▲▲▲ -->
+          </div>
         </div>
         <div id="calSelectedDateList" style="color:var(--text-muted); font-size:13.5px;">달력의 날짜를 누르면 생일·일정·주보가 이곳에 표시됩니다.</div>
       </div>
@@ -2966,6 +2974,25 @@
     };
 
     /* ==================== [JS 20. 날짜 선택 상세 조회 및 D-day 카톡 공유 복사] ==================== */
+    /* ▼▼▼ [기능 추가: 카카오 SDK 초기화 및 달력 일정 카톡 공유] 시작 ▼▼▼ */
+    const KAKAO_JS_KEY = 'dcb3e21e3995359fb348d6b15f885b80';
+
+    function ensureKakaoInit() {
+      if (!window.Kakao) {
+        alert('카카오 SDK를 불러오지 못했습니다. 새로고침 후 다시 시도해 주세요.');
+        return false;
+      }
+      if (!Kakao.isInitialized()) {
+        if (!KAKAO_JS_KEY || KAKAO_JS_KEY.includes('여기에_복사한')) {
+          alert('카카오 JavaScript 키가 설정되지 않았습니다.');
+          return false;
+        }
+        Kakao.init(KAKAO_JS_KEY);
+      }
+      return true;
+    }
+    /* ▲▲▲ [기능 추가: 카카오 SDK 초기화 및 달력 일정 카톡 공유] 끝 ▲▲▲ */
+
     function calcDDayLabel(targetDateStr) {
       const [ty, tm, td] = normalizeYMD(targetDateStr).split('-').map(Number);
       const target = new Date(ty, tm - 1, td);
@@ -2990,6 +3017,7 @@
       const titleEl = document.getElementById('calSelectedDateTitle');
       const listEl = document.getElementById('calSelectedDateList');
       const copyAllBtn = document.getElementById('btnCopyDayAll');
+      const kakaoAllBtn = document.getElementById('btnKakaoDayAll');
       if (!titleEl || !listEl) return;
 
       listEl.innerHTML = '';
@@ -3005,9 +3033,9 @@
       const weekday = getKoreanWeekday(normDate);
 
       titleEl.textContent = `📌 ${normDate} (${weekday}) · ${dday}`;
-      if (copyAllBtn) {
-        copyAllBtn.style.display = (bdays.length || events.length) ? 'inline-flex' : 'none';
-      }
+      const hasShareable = Boolean(bdays.length || events.filter(s => s['공개범위'] !== '리더십전용').length);
+      if (copyAllBtn) copyAllBtn.style.display = hasShareable ? 'inline-flex' : 'none';
+      if (kakaoAllBtn) kakaoAllBtn.style.display = hasShareable ? 'inline-flex' : 'none';
 
       let items = [];
 
@@ -3033,7 +3061,12 @@
               <span style="color:var(--text-muted); font-size:12.5px;">${ev['시간'] ? `(${ev['시간']})` : ''} ${ev['장소'] ? `· 📍${ev['장소']}` : ''}</span>
               ${ev['문의처'] ? `<div style="font-size:11.5px; color:var(--primary); margin-top:2px;">📞 문의: ${ev['문의처']}</div>` : ''}
             </div>
-            ${!isLeaderOnly ? `<button class="btn btn-outline btn-sm" style="flex-shrink:0;" onclick="copySingleSchedule('${encodedEv}')">📋 D-day 복사</button>` : ''}
+            ${!isLeaderOnly ? `
+              <div style="display:flex; gap:4px; flex-shrink:0;">
+                <button class="btn btn-outline btn-sm" onclick="copySingleSchedule('${encodedEv}')">📋 복사</button>
+                <button class="btn btn-outline btn-sm" style="background:#FEE500; color:#191919; border-color:#FEE500; font-weight:700;" onclick="shareSingleScheduleToKakao('${encodedEv}')">💬 카톡</button>
+              </div>
+            ` : ''}
           </div>
         `);
       });
@@ -3051,6 +3084,85 @@
         ? items.join('<div style="margin:4px 0;"></div>')
         : '등록된 일정이나 생일이 없습니다.';
     };
+
+    /* ▼▼▼ [기능 추가: 개별 일정 및 선택 날짜 전체 카카오톡 카드 공유 함수] 시작 ▼▼▼ */
+    window.shareSingleScheduleToKakao = function (encodedEv) {
+      if (!ensureKakaoInit()) return;
+      const ev = JSON.parse(decodeURIComponent(encodedEv));
+      const normDate = normalizeYMD(ev['날짜']);
+      const dday = calcDDayLabel(normDate);
+      const weekday = getKoreanWeekday(normDate);
+      const calUrl = `${window.location.origin}${window.location.pathname}?tab=calendar`;
+
+      const periodText = ev._endDate && ev._endDate > ev._startDate
+        ? `${ev._startDate} ~ ${ev._endDate}`
+        : `${normDate} (${weekday})${ev['시간'] ? ' ' + ev['시간'] : ''}`;
+
+      const descLines = [
+        `🗓️ 일시: ${periodText}`,
+        ev['장소'] ? `📍 장소: ${ev['장소']}` : '',
+        ev['문의처'] ? `📞 문의: ${ev['문의처']}` : ''
+      ].filter(Boolean).join('\n');
+
+      Kakao.Share.sendDefault({
+        objectType: 'feed',
+        content: {
+          title: `📅 [비전마을 일정 | ${dday}] ${ev['제목']}`,
+          description: descLines,
+          imageUrl: 'https://images.unsplash.com/photo-1506784983877-45594efa4cbe?w=800&q=80',
+          link: { mobileWebUrl: calUrl, webUrl: calUrl }
+        },
+        buttons: [
+          {
+            title: '비전마을 달력 보기',
+            link: { mobileWebUrl: calUrl, webUrl: calUrl }
+          }
+        ]
+      });
+    };
+
+    window.shareSelectedDateToKakao = function () {
+      if (!ensureKakaoInit()) return;
+      const dateStr = STATE.selectedDate;
+      if (!dateStr) return;
+
+      const dday = calcDDayLabel(dateStr);
+      const weekday = getKoreanWeekday(dateStr);
+      const mmdd = dateStr.slice(5);
+      const bdays = STATE.members.filter(m => {
+        const bNorm = normalizeYMD(m['생년월일']);
+        return bNorm && bNorm.slice(5) === mmdd;
+      });
+      const { spanSchedules, singleSchedules } = getSchedulesForDate(dateStr);
+      const publicEvents = [...spanSchedules, ...singleSchedules].filter(s => s['공개범위'] !== '리더십전용');
+      const calUrl = `${window.location.origin}${window.location.pathname}?tab=calendar`;
+
+      const lines = [];
+      publicEvents.forEach(ev => {
+        const periodLabel = ev._endDate && ev._endDate > ev._startDate ? ` [${ev._startDate}~${ev._endDate}]` : '';
+        lines.push(`• 📌 ${ev['제목']}${periodLabel}${ev['시간'] ? ` (${ev['시간']})` : ''}`);
+      });
+      bdays.forEach(b => {
+        lines.push(`• 🎂 ${b['이름']} (${b['목장']}) 생일 축하합니다!`);
+      });
+
+      Kakao.Share.sendDefault({
+        objectType: 'feed',
+        content: {
+          title: `📅 [비전마을 ${dateStr}(${weekday}) 안내 | ${dday}]`,
+          description: lines.join('\n') || '비전마을 공동체 일정을 확인해 주세요.',
+          imageUrl: 'https://images.unsplash.com/photo-1506784983877-45594efa4cbe?w=800&q=80',
+          link: { mobileWebUrl: calUrl, webUrl: calUrl }
+        },
+        buttons: [
+          {
+            title: '비전마을 달력 보기',
+            link: { mobileWebUrl: calUrl, webUrl: calUrl }
+          }
+        ]
+      });
+    };
+    /* ▲▲▲ [기능 추가: 개별 일정 및 선택 날짜 전체 카카오톡 카드 공유 함수] 끝 ▲▲▲ */
 
     window.copySingleSchedule = async function (encodedEv) {
       const ev = JSON.parse(decodeURIComponent(encodedEv));
@@ -3094,7 +3206,7 @@
 
       const lines = [`📅 [비전마을 ${dateStr}(${weekday}) 안내 | ${dday}]`];
       publicEvents.forEach(ev => {
-        const periodLabel = ev._endDate && ev._endDate > ev._startDate ? ` [${ev._startDate} ~ ${ev._endDate}]` : '';
+        const periodLabel = ev._endDate && ev._endDate > ev._endDate ? ` [${ev._startDate} ~ ${ev._endDate}]` : '';
         lines.push(`• 📌 ${ev['제목']}${periodLabel}${ev['시간'] ? ` (${ev['시간']})` : ''}`);
       });
       bdays.forEach(b => {
@@ -3183,6 +3295,9 @@
             </div>
             <div style="display:flex; gap:4px; flex-wrap:wrap; align-items:center;">
               ${btnsHtml}
+              <!-- ▼▼▼ [기능 추가: 주간 주보 카카오톡 공유 버튼] 시작 ▼▼▼ -->
+              <button type="button" class="btn btn-outline btn-sm" style="background:#FEE500; color:#191919; border-color:#FEE500; font-weight:700;" onclick="shareBulletinToKakao('${docId}')">💬 카톡 공유</button>
+              <!-- ▲▲▲ [기능 추가: 주간 주보 카카오톡 공유 버튼] 끝 ▲▲▲ -->
               ${canManageBulletin ? `<button type="button" class="btn btn-danger btn-sm" onclick="deleteBulletin('${docId}', '${safeTitle}')">삭제</button>` : ''}
             </div>
           </div>
@@ -3193,12 +3308,18 @@
         let schList = [];
         try { schList = JSON.parse(a['일정목록JSON'] || '[]'); } catch (e) {}
         const contactInfo = [a['문의담당자'], a['문의연락처']].filter(Boolean).join(' · ');
+        const adDocId = a['_docId'] || a['광고ID'];
 
         return `
           <div class="card" style="margin-bottom:0;">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; gap:6px;">
               <span class="badge b-blue">${a['말머리']}</span>
-              <button class="btn btn-outline btn-sm" style="padding:3px 7px; font-size:11px;" onclick="promptDeleteAd('${a['_docId']}', '${a['삭제비밀번호']}')">삭제</button>
+              <div style="display:flex; gap:4px; align-items:center;">
+                <!-- ▼▼▼ [기능 추가: 청년부 자유 광고 카카오톡 공유 버튼] 시작 ▼▼▼ -->
+                <button type="button" class="btn btn-outline btn-sm" style="padding:3px 7px; font-size:11px; background:#FEE500; color:#191919; border-color:#FEE500; font-weight:700;" onclick="shareAdToKakao('${adDocId}')">💬 카톡</button>
+                <!-- ▲▲▲ [기능 추가: 청년부 자유 광고 카카오톡 공유 버튼] 끝 ▲▲▲ -->
+                <button class="btn btn-outline btn-sm" style="padding:3px 7px; font-size:11px;" onclick="promptDeleteAd('${a['_docId']}', '${a['삭제비밀번호']}')">삭제</button>
+              </div>
             </div>
             <strong style="display:block; margin-bottom:4px;">${a['제목']}</strong>
             <p style="font-size:13px; color:var(--text-muted); white-space:pre-line; margin-bottom:8px;">${a['내용']}</p>
@@ -3240,6 +3361,75 @@
       }
       document.getElementById('updatesContainer').innerHTML = updHtml;
     }
+
+    /* ▼▼▼ [기능 추가: 주간 주보 및 청년부 자유 광고 카카오톡 카드 공유 함수] 시작 ▼▼▼ */
+    window.shareBulletinToKakao = function (bulId) {
+      if (!ensureKakaoInit()) return;
+      const bul = (STATE.bulletins || []).find(b => (b['_docId'] || b['주보ID']) === bulId);
+      if (!bul) return;
+
+      const newsUrl = `${window.location.origin}${window.location.pathname}?tab=news`;
+      const desc = `🗓️ 예배일: ${bul['예배날짜'] || ''}\n비전마을 주간 주보 및 공동체 소식을 확인해 주세요!`;
+
+      Kakao.Share.sendDefault({
+        objectType: 'feed',
+        content: {
+          title: `📖 [비전마을 주보] ${bul['제목']}`,
+          description: desc,
+          imageUrl: 'https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=800&q=80',
+          link: { mobileWebUrl: newsUrl, webUrl: newsUrl }
+        },
+        buttons: [
+          {
+            title: '주보 보러 가기',
+            link: { mobileWebUrl: newsUrl, webUrl: newsUrl }
+          }
+        ]
+      });
+    };
+
+    window.shareAdToKakao = function (adId) {
+      if (!ensureKakaoInit()) return;
+      const ad = (STATE.ads || []).find(a => (a['_docId'] || a['광고ID']) === adId);
+      if (!ad) return;
+
+      const newsUrl = `${window.location.origin}${window.location.pathname}?tab=news`;
+      let schList = [];
+      try { schList = JSON.parse(ad['일정목록JSON'] || '[]'); } catch (e) {}
+
+      const firstSch = schList[0]
+        ? `📅 일정: ${schList[0].date}${schList[0].time ? ' ' + schList[0].time : ''}${schList[0].loc ? ` (${schList[0].loc})` : ''}${schList.length > 1 ? ` 외 ${schList.length - 1}건` : ''}`
+        : '';
+      const contactInfo = [ad['문의담당자'], ad['문의연락처']].filter(Boolean).join(' · ');
+      const shortBody = String(ad['내용'] || '').replace(/\n+/g, ' ').slice(0, 70);
+
+      const desc = [
+        shortBody,
+        firstSch,
+        contactInfo ? `📞 문의: ${contactInfo}` : ''
+      ].filter(Boolean).join('\n');
+
+      // 광고에 첨부된 첫 번째 이미지가 있으면 썸네일로 우선 사용, 없으면 기본 이미지 사용
+      const adImages = parseImageUrls(ad['이미지URL']);
+      const thumbUrl = adImages[0] || 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800&q=80';
+
+      Kakao.Share.sendDefault({
+        objectType: 'feed',
+        content: {
+          title: `📢 [${ad['말머리']}] ${ad['제목']}`,
+          description: desc,
+          imageUrl: thumbUrl,
+          link: { mobileWebUrl: newsUrl, webUrl: newsUrl }
+        },
+        buttons: [
+          {
+            title: '자세히 보기',
+            link: { mobileWebUrl: newsUrl, webUrl: newsUrl }
+          }
+        ]
+      });
+    };
+    /* ▲▲▲ [기능 추가: 주간 주보 및 청년부 자유 광고 카카오톡 카드 공유 함수] 끝 ▲▲▲ */
 
     /* ==================== [JS 23. 주간 주보 업로드 및 삭제] ==================== */
     window.submitBulletin = async function () {
@@ -3479,9 +3669,12 @@
               개설: ${f['개설자']} | 참여자: ${parts.join(', ')}
               ${f['설명'] ? `<div style="margin-top:4px; color:var(--text);">💬 ${f['설명']}</div>` : ''}
             </div>
-            <div style="display:flex; gap:6px;">
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
               ${actionBtnHtml}
               <button class="btn btn-outline btn-sm" onclick="copyFlashInvite('${f['_docId']}')">📋 복사</button>
+              <!-- ▼▼▼ [기능 추가: 번개모임 카카오톡 초대 카드 공유 버튼] 시작 ▼▼▼ -->
+              ${!expired ? `<button type="button" class="btn btn-outline btn-sm" style="background:#FEE500; color:#191919; border-color:#FEE500; font-weight:700;" onclick="shareFlashToKakao('${f['_docId']}')">💬 카톡</button>` : ''}
+              <!-- ▲▲▲ [기능 추가: 번개모임 카카오톡 초대 카드 공유 버튼] 끝 ▲▲▲ -->
             </div>
           </div>
         `;
@@ -3497,6 +3690,46 @@
         </div>
       `).join('') || '<div style="color:var(--text-muted); font-size:13px;">이번 주 나눈 기도제목이 없습니다.</div>';
     }
+
+    /* ▼▼▼ [기능 추가: 번개모임 카카오톡 초대 카드 공유 함수] 시작 ▼▼▼ */
+    window.shareFlashToKakao = function (docId) {
+      if (!ensureKakaoInit()) return;
+      const f = STATE.flashMeetings.find(item => item['_docId'] === docId);
+      if (!f) return;
+
+      let parts = [];
+      try { parts = JSON.parse(f['참여자목록'] || '[]'); } catch (e) {}
+      const isUnlim = String(f['최대인원']) === '무제한';
+      const capText = isUnlim ? `${parts.length}명 참여 중 (무제한)` : `${parts.length}/${f['최대인원']}명 참여 중`;
+
+      const baseUrl = window.location.origin + window.location.pathname;
+      const flashKey = encodeURIComponent(f['ID'] || f['_docId']);
+      const directLink = `${baseUrl}?tab=prayer&flash=${flashKey}`;
+
+      const descLines = [
+        `🕒 일시: ${f['일시'] || ''}`,
+        f['장소'] ? `📍 장소: ${f['장소']}` : '',
+        `👥 현황: ${capText} (개설: ${f['개설자'] || ''})`,
+        f['설명'] ? `💬 ${String(f['설명']).replace(/\n+/g, ' ').slice(0, 60)}` : ''
+      ].filter(Boolean).join('\n');
+
+      Kakao.Share.sendDefault({
+        objectType: 'feed',
+        content: {
+          title: `⚡ [비전마을 번개초대] ${f['제목']}`,
+          description: descLines,
+          imageUrl: 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800&q=80',
+          link: { mobileWebUrl: directLink, webUrl: directLink }
+        },
+        buttons: [
+          {
+            title: '번개 참여하러 가기',
+            link: { mobileWebUrl: directLink, webUrl: directLink }
+          }
+        ]
+      });
+    };
+    /* ▲▲▲ [기능 추가: 번개모임 카카오톡 초대 카드 공유 함수] 끝 ▲▲▲ */
 
     window.copyFlashInvite = async function (docId) {
       const f = STATE.flashMeetings.find(item => item['_docId'] === docId);
