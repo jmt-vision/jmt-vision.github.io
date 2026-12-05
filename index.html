@@ -2724,6 +2724,53 @@
     };
     
     /* ==================== [JS 18. 공동체 달력 렌더링 및 기간 일정 연결 바] ==================== */
+    /* ▼▼▼ [기능 추가: 대한민국 공휴일 API 연동 및 로컬 캐싱] 시작 ▼▼▼ */
+    const HOLIDAY_API_KEY = 'YOUR_DATA_GO_KR_ENCODING_KEY'; // 공공데이터포털 Encoding 인증키
+    const HOLIDAY_CACHE = {}; // 메모리 캐시: { '2026': { '2026-01-01': '신정', ... } }
+
+    async function loadKoreanHolidays(year) {
+      const y = String(year);
+      if (HOLIDAY_CACHE[y]) return HOLIDAY_CACHE[y];
+
+      const cacheKey = `vv_holidays_${y}`;
+      try {
+        const saved = JSON.parse(localStorage.getItem(cacheKey) || 'null');
+        if (saved && saved.data && (Date.now() - saved.savedAt < 30 * 24 * 60 * 60 * 1000)) {
+          HOLIDAY_CACHE[y] = saved.data;
+          return saved.data;
+        }
+      } catch (e) {}
+
+      if (!HOLIDAY_API_KEY || HOLIDAY_API_KEY === 'e710120ecb1cecd781bb7efb2294103e8e6815ac0d711c3518d63b9cf22ba67a') {
+        return {};
+      }
+
+      try {
+        const url = `https://apis.data.go.kr/B090041/openapi/service/SpcdeInfoService/getRestDeInfo?serviceKey=${HOLIDAY_API_KEY}&solYear=${y}&numOfRows=100&_type=json`;
+        const res = await fetch(url);
+        const json = await res.json();
+        const items = json?.response?.body?.items?.item;
+        const list = Array.isArray(items) ? items : (items ? [items] : []);
+
+        const map = {};
+        list.forEach(item => {
+          if (item.isHoliday === 'Y') {
+            const s = String(item.locdate); // 예: "20260301"
+            const formatted = `${s.slice(0, 4)}-${s.slice(4, 6)}-${s.slice(6, 8)}`;
+            map[formatted] = map[formatted] ? `${map[formatted]}, ${item.dateName}` : item.dateName;
+          }
+        });
+
+        HOLIDAY_CACHE[y] = map;
+        localStorage.setItem(cacheKey, JSON.stringify({ savedAt: Date.now(), data: map }));
+        return map;
+      } catch (err) {
+        console.warn('공휴일 API 조회 실패:', err);
+        return {};
+      }
+    }
+    /* ▲▲▲ [기능 추가: 대한민국 공휴일 API 연동 및 로컬 캐싱] 끝 ▲▲▲ */
+
     window.changeMonth = function (delta) {
       STATE.calMonth += delta;
       if (STATE.calMonth < 0) { STATE.calMonth = 11; STATE.calYear--; }
@@ -2760,9 +2807,14 @@
       return { spanSchedules, singleSchedules };
     }
 
-    function renderCalendar() {
+    async function renderCalendar() {
       const y = STATE.calYear, m = STATE.calMonth;
       document.getElementById('calMonthLabel').textContent = `${y}년 ${m + 1}월`;
+
+      /* ▼▼▼ [기능 추가: 현재 연도 공휴일 데이터 로드] 시작 ▼▼▼ */
+      const holidaysMap = await loadKoreanHolidays(y);
+      /* ▲▲▲ [기능 추가: 현재 연도 공휴일 데이터 로드] 끝 ▲▲▲ */
+
       const firstDay = new Date(y, m, 1).getDay();
       const lastDate = new Date(y, m + 1, 0).getDate();
       const todayStr = todayFormatted();
@@ -2774,6 +2826,13 @@
         const ddStr = String(d).padStart(2, '0');
         const dateStr = `${y}-${mmStr}-${ddStr}`;
         const dayOfWeek = new Date(y, m, d).getDay();
+
+        /* ▼▼▼ [기능 추가: 공휴일 여부 및 공휴일명 판별] 시작 ▼▼▼ */
+        const holidayName = holidaysMap[dateStr] || '';
+        const isRedDay = dayOfWeek === 0 || Boolean(holidayName);
+        const dayColorClass = isRedDay ? 'cal-sun' : (dayOfWeek === 6 ? 'cal-sat' : '');
+        /* ▲▲▲ [기능 추가: 공휴일 여부 및 공휴일명 판별] 끝 ▲▲▲ */
+
         const bdays = STATE.members.filter(mem => {
           const bNorm = normalizeYMD(mem['생년월일']);
           return bNorm && bNorm.slice(5) === `${mmStr}-${ddStr}`;
@@ -2813,7 +2872,10 @@
 
         html += `
           <div class="cal-cell ${dateStr === todayStr ? 'today' : ''} ${dateStr === STATE.selectedDate ? 'selected' : ''}" onclick="selectCalDate('${dateStr}')">
-            <div class="cal-day-num ${dayOfWeek===0?'cal-sun':(dayOfWeek===6?'cal-sat':'')}">${d}</div>
+            <div class="cal-day-num ${dayColorClass}" style="display:flex; align-items:center; gap:3px; overflow:hidden;">
+              <span>${d}</span>
+              ${holidayName ? `<span style="font-size:9.5px; font-weight:700; color:var(--danger); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${holidayName}</span>` : ''}
+            </div>
             ${spanBarsHtml}
             ${chipsHtml}
             <div class="cal-dots">${dotsHtml}</div>
@@ -2822,7 +2884,7 @@
       }
       document.getElementById('calendarGrid').innerHTML = html;
     }
-
+    
     /* ==================== [JS 19. 달력 새 일정 등록] ==================== */
     window.openScheduleModal = function () {
       const dateEl = document.getElementById('schDate');
@@ -2923,6 +2985,14 @@
       }
 
       let items = [];
+
+      /* ▼▼▼ [기능 추가: 선택 날짜 상세 영역 공휴일 배지 표시] 시작 ▼▼▼ */
+      const holName = (HOLIDAY_CACHE[normDate.slice(0, 4)] || {})[normDate];
+      if (holName) {
+        items.push(`<div><span class="badge b-red">🎌 공휴일 · ${holName}</span></div>`);
+      }
+      /* ▲▲▲ [기능 추가: 선택 날짜 상세 영역 공휴일 배지 표시] 끝 ▲▲▲ */
+
       bdays.forEach(b => {
         items.push(`<div>🎂 <strong>${b['이름']}</strong> (${b['목장']}) 생일입니다!</div>`);
       });
