@@ -819,6 +819,20 @@
         </div>
         <div id="attReportSummary"></div>
         <div id="attReportNamesBox" style="display:none; margin-top:12px; padding-top:12px; border-top:1px solid var(--border);"></div>
+        <!-- ▼▼▼ [기능 추가: 최근 6주 출석 인원 추이 그래프] 시작 ▼▼▼ -->
+<div style="margin-top:14px; padding-top:14px; border-top:1px dashed var(--border);">
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+    <strong style="font-size:13.5px;">📈 최근 6주 출석 추이</strong>
+    <span style="font-size:11.5px; color:var(--text-muted);">
+      <span style="color:var(--primary);">●</span> 선택 주 &nbsp;
+      <span style="color:#94a3b8;">●</span> 이전 주
+    </span>
+  </div>
+  <div style="position:relative; width:100%; height:180px; background:var(--surface-sub); border-radius:12px; padding:10px 8px 6px;">
+    <canvas id="attTrendCanvas" style="width:100%; height:100%; display:block;"></canvas>
+  </div>
+</div>
+<!-- ▲▲▲ [기능 추가: 최근 6주 출석 인원 추이 그래프] 끝 ▲▲▲ -->
       </div>
 
       <!-- 2) 목양 현황 & 관심 필요(S3·S4) 통계 -->
@@ -2864,6 +2878,7 @@
         <button class="btn btn-outline btn-sm" onclick="const b=document.getElementById('attReportNamesBox'); b.style.display=b.style.display==='none'?'block':'none';">더보기 (출석자 명단 확인) ▾</button>
       `;
       namesBox.innerHTML = `<strong>출석 청년 명단 (${names.length}명):</strong><div style="margin-top:6px; font-size:13px; line-height:1.7;">${names.join(', ') || '없음'}</div>`;
+      renderAttendanceTrendChart(idx); //
     };
 
     window.toggleS3S4List = function () {
@@ -2892,6 +2907,105 @@
       await updateDoc(doc(db, 'Visitations', docId), { 진행상태: status, 심방일정메모: scheduleMemo });
       await loadAllData();
     };
+
+    /* ▼▼▼ [기능 추가: 최근 6주 출석 인원 추이 막대 그래프 (Canvas)] 시작 ▼▼▼ */
+    function renderAttendanceTrendChart(selectedIdx = 0) {
+      const canvas = document.getElementById('attTrendCanvas');
+      if (!canvas) return;
+
+      const recs = STATE.attendanceRecords || [];
+      const ctx = canvas.getContext('2d');
+
+      // 레티나/고해상도 디스플레이 선명도 보정
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const width = Math.max(240, rect.width - 16);
+      const height = Math.max(130, rect.height - 16);
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+      ctx.scale(dpr, dpr);
+
+      ctx.clearRect(0, 0, width, height);
+
+      if (!recs.length) {
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '12.5px Pretendard, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('표시할 출결 데이터가 없습니다.', width / 2, height / 2);
+        return;
+      }
+
+      // 선택된 날짜 기준으로 과거 6주치 추출 후 시간순(왼쪽: 과거 -> 오른쪽: 최신) 정렬
+      const slice = recs.slice(selectedIdx, selectedIdx + 6).reverse();
+      const counts = slice.map(r => Number(r['총인원']) || 0);
+      const maxVal = Math.max(...counts, 5);
+      const yMax = Math.ceil(maxVal * 1.2); // 상단 숫자 여백 확보
+
+      // 현재 테마의 CSS 변수 색상 읽기
+      const style = getComputedStyle(document.body);
+      const primaryColor = style.getPropertyValue('--primary').trim() || '#2563eb';
+      const mutedColor = style.getPropertyValue('--text-muted').trim() || '#64748b';
+      const textColor = style.getPropertyValue('--text').trim() || '#0f172a';
+      const borderColor = style.getPropertyValue('--border').trim() || '#e2e8f0';
+
+      const padTop = 24;
+      const padBottom = 26;
+      const padX = 14;
+      const chartW = width - padX * 2;
+      const chartH = height - padTop - padBottom;
+
+      // 하단 기준선 및 중간 가이드선
+      ctx.strokeStyle = borderColor;
+      ctx.lineWidth = 1;
+      [0, 0.5, 1].forEach(ratio => {
+        const y = padTop + chartH * (1 - ratio);
+        ctx.beginPath();
+        ctx.moveTo(padX, y);
+        ctx.lineTo(width - padX, y);
+        ctx.stroke();
+      });
+
+      const slotW = chartW / slice.length;
+      const barW = Math.min(34, slotW * 0.56);
+
+      slice.forEach((rec, i) => {
+        const val = counts[i];
+        const barH = (val / yMax) * chartH;
+        const x = padX + i * slotW + (slotW - barW) / 2;
+        const y = padTop + chartH - barH;
+        const isSelected = i === slice.length - 1; // 오른쪽 끝이 현재 선택된 주차
+
+        // 둥근 모서리 막대 그리기
+        ctx.fillStyle = isSelected ? primaryColor : 'rgba(148, 163, 184, 0.55)';
+        const r = Math.min(6, barW / 2, barH);
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.lineTo(x + barW - r, y);
+        ctx.quadraticCurveTo(x + barW, y, x + barW, y + r);
+        ctx.lineTo(x + barW, y + barH);
+        ctx.lineTo(x, y + barH);
+        ctx.lineTo(x, y + r);
+        ctx.quadraticCurveTo(x, y, x + r, y);
+        ctx.closePath();
+        ctx.fill();
+
+        // 막대 위 인원수 라벨
+        ctx.fillStyle = isSelected ? primaryColor : textColor;
+        ctx.font = `${isSelected ? '800' : '600'} 12px Pretendard, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.fillText(`${val}명`, x + barW / 2, y - 6);
+
+        // 하단 날짜 라벨 (MM/DD)
+        const dStr = normalizeYMD(rec['날짜'] || '');
+        const label = dStr.length >= 10 ? `${Number(dStr.slice(5, 7))}/${Number(dStr.slice(8, 10))}` : dStr;
+        ctx.fillStyle = isSelected ? textColor : mutedColor;
+        ctx.font = `${isSelected ? '700' : '500'} 11px Pretendard, sans-serif`;
+        ctx.fillText(label, x + barW / 2, height - 8);
+      });
+    }
+    /* ▲▲▲ [기능 추가: 최근 6주 출석 인원 추이 막대 그래프 (Canvas)] 끝 ▲▲▲ */
 
     /* ==================== [JS 31. 풀스크린 회의록 에디터 · 자동 임시저장 · 카톡 요약 복사] ==================== */
     window.openFullscreenMeetingEditor = function () {
