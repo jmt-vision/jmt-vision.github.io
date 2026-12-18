@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>비전마을 청년부 포털</title>
+  <title>비전마을 목자 포털</title>
 
   <!-- ==================== [PWA 및 iOS 홈 화면 앱 모드 설정] ==================== -->
   <link rel="manifest" href="./manifest.json" />
@@ -473,7 +473,6 @@
     .chip-bday { background: #fef3c7; color: #b45309; }
     .chip-event { background: #dbeafe; color: #1d4ed8; }
     .chip-leader { background: #ede9fe; color: #6d28d9; }
-    .chip-bul { background: #ffe4e6; color: #be123c; }
     .cal-dots { display: none; gap: 3px; flex-wrap: wrap; margin-top: auto; }
     .dot { width: 7px; height: 7px; border-radius: 50%; }
 
@@ -482,36 +481,6 @@
       .cal-chip { display: none; }
       .cal-dots { display: flex; }
       .grid-4 { grid-template-columns: repeat(2, 1fr); }
-    }
-
-    /* ==================== [14. 바로가기 카드 및 유형별 테마 바] ==================== */
-    .link-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 16px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
-      box-shadow: var(--shadow);
-      border-left-width: 6px;
-    }
-    .link-theme-youtube {
-      border-left-color: rgba(239, 68, 68, 0.72);
-      background: linear-gradient(90deg, rgba(239, 68, 68, 0.04) 0%, var(--surface) 28%);
-    }
-    .link-theme-general {
-      border-left-color: rgba(16, 185, 129, 0.72);
-      background: linear-gradient(90deg, rgba(16, 185, 129, 0.04) 0%, var(--surface) 28%);
-    }
-    .link-theme-blue {
-      border-left-color: rgba(59, 130, 246, 0.72);
-      background: linear-gradient(90deg, rgba(59, 130, 246, 0.04) 0%, var(--surface) 28%);
-    }
-    .link-theme-purple {
-      border-left-color: rgba(139, 92, 246, 0.72);
-      background: linear-gradient(90deg, rgba(139, 92, 246, 0.04) 0%, var(--surface) 28%);
     }
 
     /* ==================== [15. 팝업 모달 및 풀스크린 회의록 에디터] ==================== */
@@ -547,31 +516,6 @@
     }
     .lot-card.revealed.win { background: var(--danger); color: #fff; border-color: var(--danger); }
     .lot-card.revealed.safe { background: var(--surface-sub); color: var(--text-muted); }
-
-    .wordle-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 6px; }
-    .w-tile {
-      padding: 10px 4px; border-radius: 10px; text-align: center; font-weight: 800; font-size: 12.5px;
-      border: 1px solid var(--border); background: var(--surface-sub);
-    }
-    .w-green { background: #10b981; color: #fff; border-color: #10b981; }
-    .w-yellow { background: #f59e0b; color: #fff; border-color: #f59e0b; }
-    .w-gray { background: #64748b; color: #fff; border-color: #64748b; }
-
-    .big-game-pad {
-      border-radius: 16px; padding: 32px 16px; text-align: center;
-      background: var(--surface-sub); border: 2px dashed var(--border);
-      cursor: pointer; user-select: none; margin: 10px 0;
-    }
-    .big-result { font-size: 34px; font-weight: 800; color: var(--primary); margin: 8px 0; }
-
-    .bomb-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
-    .bomb-btn {
-      aspect-ratio: 1; border-radius: 12px; border: 1px solid var(--border);
-      background: var(--surface-sub); font-size: 18px; font-weight: 800; cursor: pointer;
-    }
-    .bomb-btn.safe { background: #dcfce7; color: #166534; }
-    .bomb-btn.boom { background: #ef4444; color: #fff; animation: shake 0.4s; }
-    @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
 
     /* ==================== [17. 하단 푸터 및 상단 로딩 프로그레스 바] ==================== */
     footer {
@@ -628,67 +572,6 @@
       color: #f8fafc;
     }
 
-    /* ==================== [19. 익명건의함 탭 · 카드 · 댓글 스레드] ==================== */
-    .sug-tag-grid {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-bottom: 10px;
-    }
-    .sug-tag-pill {
-      padding: 7px 11px;
-      border-radius: 99px;
-      border: 1px solid var(--border);
-      background: var(--surface-sub);
-      color: var(--text-muted);
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .sug-tag-pill.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-    .sug-desc-box {
-      background: var(--primary-soft);
-      border-left: 4px solid var(--primary);
-      color: var(--text);
-      padding: 10px 12px;
-      border-radius: 8px;
-      font-size: 12.5px;
-      margin-bottom: 12px;
-      line-height: 1.5;
-    }
-    .sug-item-card {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin-bottom: 10px;
-      background: var(--surface);
-    }
-    .sug-item-card.sug-unread {
-      border-left: 4px solid var(--primary);
-      box-shadow: 0 2px 10px rgba(37, 99, 235, 0.12);
-    }
-    .sug-comments-box {
-      margin-top: 10px;
-      padding-top: 8px;
-      border-top: 1px dashed var(--border);
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .sug-comment-row {
-      background: var(--surface-sub);
-      padding: 7px 10px;
-      border-radius: 8px;
-      font-size: 12.5px;
-      line-height: 1.45;
-    }
-    .sug-comment-row.from-author {
-      border-left: 3px solid var(--accent);
-    }
     /* ▼▼▼ [기능 추가: 홈 화면 당일 생일자 강조 카드 스타일] 시작 ▼▼▼ */
     .today-bday-banner {
       width: 100%;
@@ -757,9 +640,6 @@
       <span id="calNewDot" class="tab-notify-dot" style="display:none;" title="새 일정이 등록되었습니다"></span>
     </button>
     <button class="tab-btn" data-tab="newcomers" onclick="switchTab('newcomers')">🌱 새가족</button>
-    <button class="tab-btn" data-tab="news" onclick="switchTab('news')">📰 소식·주보</button>
-    <button class="tab-btn" data-tab="prayer" onclick="switchTab('prayer')">🙏 기도·번개</button>
-    <button class="tab-btn" data-tab="links" onclick="switchTab('links')">🔗 바로가기</button>
     <button class="tab-btn" data-tab="playground" onclick="switchTab('playground')">🎮 놀이터</button>
     <button class="tab-btn leader-tab" id="leaderTabBtn" data-tab="leader" style="display:none;" onclick="switchTab('leader')">🔒 리더십노트</button>
   </nav>
@@ -781,11 +661,9 @@
           <div class="card-title">✨ 오늘의 비전마을 한눈에 보기</div>
           <button class="btn btn-outline btn-sm" onclick="loadAllData()">🔄 새로고침</button>
         </div>
-        <div class="grid-4" id="homeStats">
+        <div class="grid-2" id="homeStats">
           <div class="stat-box"><div class="num" id="statActiveMembers">-</div><div class="lbl">활동 청년</div></div>
           <div class="stat-box"><div class="num" id="statNewcomers">-</div><div class="lbl">정착 중인 새가족</div></div>
-          <div class="stat-box"><div class="num" id="statFlash">-</div><div class="lbl">모집 중 번개</div></div>
-          <div class="stat-box"><div class="num" id="statPrayers">-</div><div class="lbl">주간 기도제목</div></div>
         </div>
       </div>
 
@@ -794,30 +672,6 @@
         <div class="card-header"><div class="card-title">🎂 이번 달 생일 축하 청년</div></div>
         <div id="homeBirthdays" style="display:flex; gap:8px; flex-wrap:wrap;"></div>
       </div>
-
-      <!-- 최신 주보 & 광고 미리보기 -->
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title">📰 최신 주간 주보 & 청년부 광고</div>
-          <button class="btn btn-outline btn-sm" onclick="switchTab('news')">전체보기 →</button>
-        </div>
-        <div id="homeNewsPreview"></div>
-      </div>
-
-      <!-- 비전마을 익명건의함 진입 및 내 건의 현황 -->
-      <div class="card" style="border-left:4px solid var(--primary);">
-        <div class="card-header" style="margin-bottom:6px;">
-          <div class="card-title">📮 비전마을 익명건의함</div>
-          <button class="btn btn-primary btn-sm" onclick="openSuggestionModal()">💌 의견 남기기</button>
-        </div>
-        <p style="font-size:13px; color:var(--text-muted); margin-bottom:10px; line-height:1.55;">
-          비전마을 포털과 공동체는 청년 여러분의 목소리로 함께 자라납니다.<br>
-          예배와 공동체 생활에 대한 바람부터 웹사이트의 작은 불편함이나 새로운 기능 아이디어까지, 떠오르는 생각이 있다면 언제든 100% 익명으로 편하게 남겨주세요!
-        </p>
-        <div id="homeMySuggestionsArea" style="display:none; border-top:1px solid var(--border); padding-top:10px; margin-top:6px;">
-          <div style="font-size:12.5px; font-weight:800; color:var(--primary); margin-bottom:8px;">📌 내가 남긴 익명 건의 및 진행 현황</div>
-          <div id="homeMySuggestionsList"></div>
-        </div>
       </div>
     </section>
 
@@ -891,7 +745,6 @@
         <div style="display:flex; gap:10px; flex-wrap:wrap; font-size:11.5px; margin-bottom:10px; color:var(--text-muted);">
           <span>🟡 생일</span>
           <span>🔵 교회·청년부</span>
-          <span>🔴 주일주보</span>
           <span id="legendLeader" style="display:none;">🟣 리더십전용</span>
         </div>
 
@@ -913,7 +766,7 @@
             <!-- ▲▲▲ [기능 추가: 선택 날짜 하루 일정 카카오톡 공유 버튼] 끝 ▲▲▲ -->
           </div>
         </div>
-        <div id="calSelectedDateList" style="color:var(--text-muted); font-size:13.5px;">달력의 날짜를 누르면 생일·일정·주보가 이곳에 표시됩니다.</div>
+        <div id="calSelectedDateList" style="color:var(--text-muted); font-size:13.5px;">달력의 날짜를 누르면 생일·일정이 이곳에 표시됩니다.</div>
       </div>
     </section>
 
@@ -928,72 +781,6 @@
           새가족 청년과 담당 MD, 정착 완료까지 남은 만남 횟수를 한눈에 확인하고 함께 축복해 주세요!
         </p>
         <div class="grid-2" id="newcomersGrid"></div>
-      </div>
-    </section>
-
-    <!-- ==================== [탭 4: 주간 주보 · 자유 광고 · 업데이트 노트] ==================== -->
-    <section id="tab-news" class="tab-panel">
-      <!-- 주간 주보 카드 (리더십 삭제 기능 연동 대상) -->
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title">📖 주간 주보</div>
-          <button id="btnAddBulletin" class="btn btn-leader btn-sm" style="display:none;" onclick="openModal('bulletinModal')">+ 주보 업로드</button>
-        </div>
-        <div id="bulletinsList"></div>
-      </div>
-
-      <!-- 청년부 자유 광고 -->
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title">📢 청년부 자유 광고</div>
-          <button class="btn btn-primary btn-sm" onclick="openAdModal()">+ 광고 올리기</button>
-        </div>
-        <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:10px;">
-          공연·전시 초대, 단기 알바·청소 스태프 모집, 나눔 소식 등 청년 누구나 자유롭게 올릴 수 있습니다. (일정 등록 시 달력 자동 연동)
-        </p>
-        <div class="grid-2" id="adsGrid"></div>
-      </div>
-
-      <!-- 포털 업데이트 노트 -->
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title">🔄 포털 업데이트 노트</div>
-          <button id="btnAddUpdate" class="btn btn-outline btn-sm" style="display:none;" onclick="openModal('updateModal')">+ 업데이트 작성</button>
-        </div>
-        <div id="updatesContainer"></div>
-      </div>
-    </section>
-
-    <!-- ==================== [탭 5: 소소한 번개모임 및 주간 중보기도] ==================== -->
-    <section id="tab-prayer" class="tab-panel">
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title">⚡ 소소한 번개모임</div>
-          <button class="btn btn-primary btn-sm" onclick="openFlashCreateModal()">+ 번개 열기</button>
-        </div>
-        <div class="grid-2" id="flashGrid"></div>
-      </div>
-
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title">🙏 주간 중보기도 나눔</div>
-          <button class="btn btn-outline btn-sm" onclick="openPrayerCreateModal()">+ 기도제목 나누기</button>
-        </div>
-        <div id="prayersList"></div>
-      </div>
-    </section>
-
-    <!-- ==================== [탭 6: 유용한 사이트 바로가기] ==================== -->
-    <section id="tab-links" class="tab-panel">
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title">🔗 비전마을 유용한 사이트 바로가기</div>
-          <button id="btnAddLink" class="btn btn-primary btn-sm" style="display:none;" onclick="openModal('linkModal')">+ 바로가기 추가</button>
-        </div>
-        <p style="font-size:13px; color:var(--text-muted); margin-bottom:12px;">
-          교회 공식 유튜브 채널, 청년부 보드게임 아카이브 등 자주 이용하는 사이트로 빠르게 이동할 수 있습니다.
-        </p>
-        <div class="grid-2" id="linksGrid"></div>
       </div>
     </section>
 
@@ -1019,74 +806,6 @@
           <button class="btn btn-outline btn-sm" onclick="shuffleGroupOrder()">🔀 발표순서 섞기</button>
         </div>
         <div id="pgGroupGameArea"></div>
-      </div>
-
-      <!-- 전체 미니게임 (청년 워들 · 블라인드 스톱워치 · 번개 반응속도 · 시한폭탄) -->
-      <div id="pg-all" style="display:none;">
-        <div class="filter-pills">
-          <button class="pill active" onclick="selectToyGame('wordle', this)">🧩 청년 워들</button>
-          <button class="pill" onclick="selectToyGame('stopwatch', this)">⏱️ 블라인드 스톱워치</button>
-          <button class="pill" onclick="selectToyGame('reaction', this)">⚡ 번개 반응속도</button>
-          <button class="pill" onclick="selectToyGame('bomb', this)">💣 시한폭탄 돌리기</button>
-        </div>
-
-        <!-- 미니게임 1: 비전마을 청년 워들 -->
-        <div id="toy-wordle" class="card">
-          <div class="card-header">
-            <div class="card-title">🧩 비전마을 청년 워들</div>
-            <button class="btn btn-outline btn-sm" onclick="initYouthWordle()">🔄 새 문제</button>
-          </div>
-          <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:10px;">
-            청년부 청년 한 명을 추리해 보세요! <strong>목장 · 직분 · 생일 월 · 이름 초성</strong> 4칸 힌트가 열립니다.
-          </p>
-          <select id="wordleModeSelect" style="margin-bottom:10px;" onchange="initYouthWordle()">
-            <option value="ALL">전체 청년부 대상</option>
-          </select>
-          <div style="display:flex; gap:6px; margin-bottom:12px;">
-            <input type="text" id="wordleGuessInput" list="wordleMemberDatalist" placeholder="청년 이름 입력..." style="margin-bottom:0;" />
-            <datalist id="wordleMemberDatalist"></datalist>
-            <button class="btn btn-primary" onclick="submitWordleGuess()">추측</button>
-          </div>
-          <div class="wordle-row" style="font-size:11px; color:var(--text-muted); text-align:center; font-weight:700;">
-            <div>목장</div><div>직분</div><div>생일 월</div><div>이름 초성</div>
-          </div>
-          <div id="wordleBoard"></div>
-          <div id="wordleResultMsg" style="margin-top:10px; font-weight:800;"></div>
-        </div>
-
-        <!-- 미니게임 2: 눈감고 목표 시간 맞추기 -->
-        <div id="toy-stopwatch" class="card" style="display:none;">
-          <div class="card-title" style="margin-bottom:8px;">⏱️ 눈감고 목표 시간 맞추기</div>
-          <div style="display:flex; gap:6px; margin-bottom:10px;">
-            <button class="btn btn-primary btn-sm" id="swModeFixed" onclick="setStopwatchMode('fixed')">🎯 7.77초 고정</button>
-            <button class="btn btn-outline btn-sm" id="swModeRandom" onclick="setStopwatchMode('random')">🎲 랜덤 초 (1.00~10.00초)</button>
-          </div>
-          <div id="swTargetDisplay" style="font-size:15px; font-weight:800; color:var(--accent);">목표 시간: 7.77초</div>
-          <div class="big-game-pad" id="swPad" onclick="toggleStopwatch()">
-            <div id="swTimerText" class="big-result">0.00초</div>
-            <div id="swHintText" style="font-size:13px; color:var(--text-muted);">터치하면 시작합니다! (초반 이후 숫자가 가려집니다)</div>
-          </div>
-        </div>
-
-        <!-- 미니게임 3: 번개 반응속도 테스트 -->
-        <div id="toy-reaction" class="card" style="display:none;">
-          <div class="card-title" style="margin-bottom:8px;">⚡ 번개 반응속도 테스트</div>
-          <div class="big-game-pad" id="rxPad" onclick="handleReactionClick()" style="background:#fee2e2; border-color:#ef4444;">
-            <div id="rxMainText" class="big-result" style="color:#dc2626;">터치해서 시작</div>
-            <div id="rxSubText" style="font-size:13px;">화면이 초록색으로 바뀌는 순간 즉시 터치하세요!</div>
-          </div>
-        </div>
-
-        <!-- 미니게임 4: 시한폭탄 돌리기 -->
-        <div id="toy-bomb" class="card" style="display:none;">
-          <div class="card-header">
-            <div class="card-title">💣 시한폭탄 돌리기 (한 폰 공용)</div>
-            <button class="btn btn-outline btn-sm" onclick="initBombGame()">🔄 폭탄 재배치</button>
-          </div>
-          <p style="font-size:12.5px; color:var(--text-muted);">한 사람씩 돌아가며 안전한 칸을 터치하세요. 폭탄이 숨겨진 칸을 누르면 펑!</p>
-          <div class="bomb-grid" id="bombGrid"></div>
-          <div id="bombStatus" style="margin-top:10px; font-weight:800; text-align:center;"></div>
-        </div>
       </div>
     </section>
 
@@ -1173,65 +892,16 @@
         </div>
         <div id="leaderNotesList"></div>
       </div>
-
-      <!-- 6) 리더십 전용 익명건의함 관리 -->
-      <div class="card" style="border-left:4px solid var(--primary);">
-        <div class="card-header">
-          <div class="card-title">
-            📮 접수된 익명건의함
-            <span id="leaderSugUnreadBadge" class="badge b-red" style="display:none; margin-left:4px;">미확인 0건</span>
-          </div>
-          <select id="leaderSugFilter" style="width:auto; margin-bottom:0; padding:6px 10px;" onchange="renderLeaderSuggestions()">
-            <option value="ALL">전체 카테고리</option>
-            <option value="⛪ 비전마을 공동체">⛪ 비전마을 공동체</option>
-            <option value="🙏 목사님께">🙏 목사님께</option>
-            <option value="🎶 예배 · 찬양">🎶 예배 · 찬양</option>
-            <option value="💡 모임 · 행사 제안">💡 모임 · 행사 제안</option>
-            <option value="🛠️ 사이트 개선">🛠️ 사이트 개선</option>
-          </select>
-        </div>
-        <p style="font-size:12px; color:var(--text-muted); margin-bottom:10px; line-height:1.5;">
-          - <strong>🙏 목사님께</strong>는 담당목사님만 열람하며 수동 삭제 전까지 영구 보관됩니다. (<strong>📝 노트에 추가</strong> 지원)<br>
-          - <strong>🛠️ 사이트 개선</strong>은 관리자만 열람하며, 완료(반영/미반영) 내역은 그룹별 최신 5건까지 유지됩니다.
-        </p>
-        <div id="leaderSuggestionsList"></div>
-      </div>
     </section>
   </main>
 
   <!-- ==================== [하단 푸터] ==================== -->
   <footer>
-    비전마을 청년부 통합 포털 · <span id="footerVersion">v2.2.0</span><br>
+    비전마을 청년부 목 포털 · <span id="footerVersion">v2.2.0</span><br>
     함께 세워가는 믿음의 공동체
   </footer>
 
   <!-- ==================== [팝업 모달 영역] ==================== -->
-
-  <!-- [모달 1] 익명건의함 작성 및 수정 -->
-  <div id="suggestionModal" class="modal-backdrop">
-    <div class="modal-box">
-      <div class="modal-head">
-        <h3 id="sugModalTitle">💌 비전마을 익명건의함</h3>
-        <button class="icon-btn" onclick="closeModal('suggestionModal')">✕</button>
-      </div>
-
-      <div style="background:var(--surface-sub); padding:11px 12px; border-radius:10px; font-size:12.5px; color:var(--text-muted); margin-bottom:12px; line-height:1.55;">
-        비전마을 포털과 공동체는 청년 여러분의 목소리로 함께 자라납니다.<br>
-        예배와 공동체 생활에 대한 바람부터 웹사이트의 작은 불편함이나 새로운 기능 아이디어까지 언제든 편하게 남겨주세요.<br>
-        <strong style="color:var(--primary);">🔒 작성자 이름·계정 정보는 일절 저장되지 않으며, 현재 기기에서만 본인의 글을 확인·수정·삭제할 수 있습니다.</strong>
-      </div>
-
-      <input type="hidden" id="editSugId" />
-      <label class="field-label">건의 분야(태그) 선택 *</label>
-      <div class="sug-tag-grid" id="sugTagPills"></div>
-      <div class="sug-desc-box" id="sugTagDescription"></div>
-
-      <label class="field-label">건의 내용 *</label>
-      <textarea id="sugContentInput" rows="4" placeholder="소중한 의견을 자유롭게 작성해 주세요."></textarea>
-
-      <button class="btn btn-primary" style="width:100%;" onclick="submitSuggestion()">📮 익명으로 건의 등록하기</button>
-    </div>
-  </div>
 
   <!-- [모달 2] 비전마을 종합 설정 (권한 인증 · 비밀번호 변경 · 기기 맞춤 설정 · 테마) -->
   <div id="settingsModal" class="modal-backdrop">
@@ -1277,7 +947,7 @@
         <label class="field-label">내 소속 목장 즐겨찾기 (명단·게임 자동 선택)</label>
         <select id="prefGroup" onchange="savePreferences()"><option value="전체">전체 목장 보기</option></select>
 
-        <label class="field-label">기본 작성자 이름 (번개·기도·광고 자동 입력)</label>
+        <label class="field-label">기본 작성자 이름 (자동 입력)</label>
         <input type="text" id="prefName" placeholder="본인 이름 입력" oninput="savePreferences()" />
 
         <label class="field-label">접속 시 시작 화면(초기 탭)</label>
@@ -1322,7 +992,7 @@
       <div>
         <div style="font-weight:800; margin-bottom:8px;">🛠️ 시스템 관리 및 버전 정보</div>
         <div id="adminCleanupBox" style="display:none; margin-top:8px;">
-          <button class="btn btn-outline btn-sm" style="width:100%; border-color:var(--warning); color:#d97706;" onclick="runAdminCleanup()">🧹 기간 만료 데이터 일괄 정리 (출결 3개월·기도 7일·마감 광고)</button>
+          <button class="btn btn-outline btn-sm" style="width:100%; border-color:var(--warning); color:#d97706;" onclick="runAdminCleanup()">🧹 기간 만료 데이터 일괄 정리 (출결 3개월)</button>
         </div>
         <div style="text-align:center; font-size:12px; color:var(--text-muted); margin-top:10px;">
           현재 시스템 버전: <strong id="settingsVersionText">v2.2.0</strong>
@@ -1431,174 +1101,6 @@
       <label class="field-label">총 정착 과정 횟수</label>
       <input type="number" id="ncTotal" value="4" min="1" max="10" />
       <button class="btn btn-primary" style="width:100%;" onclick="submitNewcomer()">등록하기</button>
-    </div>
-  </div>
-
-  <!-- [모달 6] 주간 주보 업로드 -->
-  <div id="bulletinModal" class="modal-backdrop">
-    <div class="modal-box">
-      <div class="modal-head">
-        <h3>📖 주간 주보 업로드</h3>
-        <button class="icon-btn" onclick="closeModal('bulletinModal')">✕</button>
-      </div>
-      <label class="field-label">예배 날짜 (일요일) *</label>
-      <input type="date" id="bulDate" />
-      <label class="field-label">주보 제목 *</label>
-      <input type="text" id="bulTitle" placeholder="예: 2026년 11월 넷째 주 청년부 주보" />
-      <label class="field-label">주보 이미지 파일 (여러 장 선택 가능) *</label>
-      <input type="file" id="bulFile" accept="image/*,.pdf" multiple />
-      <button class="btn btn-leader" style="width:100%;" onclick="submitBulletin()">주보 게시하기</button>
-    </div>
-  </div>
-
-  <!-- [모달 7] 청년부 자유 광고 등록 (다회차 달력 연동 및 문의처 포함) -->
-  <div id="adModal" class="modal-backdrop">
-    <div class="modal-box">
-      <div class="modal-head">
-        <h3>📢 청년부 광고 올리기</h3>
-        <button class="icon-btn" onclick="closeModal('adModal')">✕</button>
-      </div>
-      <label class="field-label">말머리</label>
-      <select id="adTag">
-        <option value="🎭 공연·초대">🎭 공연·초대</option>
-        <option value="💼 알바·일손모집">💼 알바·일손모집</option>
-        <option value="📢 일반광고">📢 일반광고</option>
-      </select>
-      <label class="field-label">제목 *</label>
-      <input type="text" id="adTitle" placeholder="예: 청년부 찬양팀 공연 초대 / 단기 스태프 모집" />
-      <label class="field-label">내용 *</label>
-      <textarea id="adContent" rows="3" placeholder="상세 안내 내용을 적어주세요."></textarea>
-
-      <!-- 다회차 달력 자동 연동 입력 -->
-      <div style="background:var(--primary-soft); padding:10px 12px; border-radius:10px; margin-bottom:10px;">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-          <span style="font-size:12.5px; font-weight:800; color:var(--primary);">📅 달력 자동 연동 일정 (다회차 가능)</span>
-          <button type="button" class="btn btn-primary btn-sm" style="padding:3px 8px; font-size:11.5px;" onclick="addAdScheduleRow()">+ 일정 추가</button>
-        </div>
-        <div id="adScheduleRows"></div>
-        <div style="font-size:11px; color:var(--text-muted);">* 날짜를 입력한 모든 회차가 달력에 자동 등록됩니다.</div>
-      </div>
-
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-        <div>
-          <label class="field-label">문의 담당자 이름</label>
-          <input type="text" id="adContactName" placeholder="예: 김청년" />
-        </div>
-        <div>
-          <label class="field-label">문의 연락처 (전화/카톡ID)</label>
-          <input type="text" id="adContactPhone" placeholder="예: 010-1234-5678" />
-        </div>
-      </div>
-
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-        <div>
-          <label class="field-label">작성자 이름 *</label>
-          <input type="text" id="adAuthor" />
-        </div>
-        <div>
-          <label class="field-label">삭제용 비밀번호 *</label>
-          <input type="password" id="adDelPw" placeholder="숫자 4자리 등" />
-        </div>
-      </div>
-
-      <label class="field-label">포스터/안내 이미지 (선택 · 여러 장 가능)</label>
-      <input type="file" id="adFile" accept="image/*" multiple />
-      <label class="field-label">게시 마감일 (비우면 마지막 일정일 다음날 자동 마감)</label>
-      <input type="date" id="adDeadline" />
-      <button class="btn btn-primary" style="width:100%;" onclick="submitAd()">광고 및 일정 등록하기</button>
-    </div>
-  </div>
-
-  <!-- [모달 8] 포털 업데이트 노트 작성 -->
-  <div id="updateModal" class="modal-backdrop">
-    <div class="modal-box">
-      <div class="modal-head">
-        <h3>🔄 새 업데이트 노트 작성</h3>
-        <button class="icon-btn" onclick="closeModal('updateModal')">✕</button>
-      </div>
-      <label class="field-label">버전명 (헤더·하단에 자동 반영) *</label>
-      <input type="text" id="updVersion" placeholder="예: v2.2.0" />
-      <label class="field-label">업데이트 이름 *</label>
-      <input type="text" id="updTitle" placeholder="예: 회의록 일정 자동 연동 및 바로가기 탭 신설" />
-      <label class="field-label">업데이트 상세 내용 *</label>
-      <textarea id="updContent" rows="4" placeholder="변경된 기능들을 작성해 주세요."></textarea>
-      <button class="btn btn-primary" style="width:100%;" onclick="submitUpdateNote()">배포 기록 저장</button>
-    </div>
-  </div>
-
-  <!-- [모달 9] 번개모임 개설 (정확한 날짜+시간 조합 지원) -->
-  <div id="flashCreateModal" class="modal-backdrop">
-    <div class="modal-box">
-      <div class="modal-head">
-        <h3>⚡ 번개모임 개설하기</h3>
-        <button class="icon-btn" onclick="closeModal('flashCreateModal')">✕</button>
-      </div>
-      <label class="field-label">모임 제목 *</label>
-      <input type="text" id="flTitle" placeholder="예: 예배 후 보드게임 카페 가실 분!" />
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-        <div>
-          <label class="field-label">모임 날짜 *</label>
-          <input type="date" id="flDate" />
-        </div>
-        <div>
-          <label class="field-label">모임 시간 *</label>
-          <input type="time" id="flTimeOnly" value="16:30" />
-        </div>
-      </div>
-      <label class="field-label">장소 *</label>
-      <input type="text" id="flLoc" placeholder="예: 교회 1층 로비 집합" />
-      <label class="field-label">모집 정원</label>
-      <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
-        <input type="number" id="flMax" value="4" min="2" style="margin-bottom:0; max-width:110px;" />
-        <label style="display:flex; align-items:center; gap:6px; font-size:13.5px; font-weight:700; cursor:pointer;">
-          <input type="checkbox" id="flUnlimited" style="width:18px; height:18px; margin:0;" onchange="document.getElementById('flMax').disabled = this.checked;" />
-          ∞ 인원 무제한
-        </label>
-      </div>
-      <label class="field-label">개설자 이름 *</label>
-      <input type="text" id="flHost" />
-      <label class="field-label">간단 설명</label>
-      <input type="text" id="flDesc" placeholder="새가족·복귀 청년도 대환영!" />
-      <button class="btn btn-primary" style="width:100%;" onclick="submitFlashCreate()">번개 올리기</button>
-    </div>
-  </div>
-
-  <!-- [모달 10] 바로가기 링크 추가 -->
-  <div id="linkModal" class="modal-backdrop">
-    <div class="modal-box">
-      <div class="modal-head">
-        <h3>🔗 새 바로가기 링크 추가</h3>
-        <button class="icon-btn" onclick="closeModal('linkModal')">✕</button>
-      </div>
-      <label class="field-label">사이트 제목 *</label>
-      <input type="text" id="lnkTitle" placeholder="예: 비전마을 보드게임 아카이브 / 교회 유튜브" />
-      <label class="field-label">URL 주소 *</label>
-      <input type="url" id="lnkUrl" placeholder="https://..." oninput="autoDetectLinkTheme(this.value)" />
-      <label class="field-label">카드 색상 테마 (유형)</label>
-      <select id="lnkTheme">
-        <option value="general">🟢 일반 사이트 (초록색 포인트)</option>
-        <option value="youtube">🔴 유튜브 채널·영상 (빨간색 포인트)</option>
-        <option value="blue">🔵 설문·신청폼 (파란색 포인트)</option>
-        <option value="purple">🟣 자료실·노션 (보라색 포인트)</option>
-      </select>
-      <label class="field-label">사이트 설명 *</label>
-      <textarea id="lnkDesc" rows="2" placeholder="청년들이 어떤 용도로 이용하는 사이트인지 간단히 적어주세요."></textarea>
-      <button class="btn btn-primary" style="width:100%;" onclick="submitLinkSave()">바로가기 등록하기</button>
-    </div>
-  </div>
-
-  <!-- [모달 11] 중보기도 나누기 -->
-  <div id="prayerModal" class="modal-backdrop">
-    <div class="modal-box">
-      <div class="modal-head">
-        <h3>🙏 중보기도 나누기</h3>
-        <button class="icon-btn" onclick="closeModal('prayerModal')">✕</button>
-      </div>
-      <label class="field-label">이름 (비우면 익명)</label>
-      <input type="text" id="pryAuthor" />
-      <label class="field-label">기도제목 *</label>
-      <textarea id="pryContent" rows="3" placeholder="함께 기도할 내용을 나눠주세요."></textarea>
-      <button class="btn btn-primary" style="width:100%;" onclick="submitPrayer()">기도제목 올리기</button>
     </div>
   </div>
 
@@ -1734,16 +1236,9 @@
       activeMemberCount: 0,
       schedules: [],
       newcomers: [],
-      prayers: [],
-      flashMeetings: [],
-      bulletins: [],
-      ads: [],
-      links: [],
-      updates: [],
       attendanceRecords: [],
       visitations: [],
       leaderNotes: [],
-      suggestions: [],
       calYear: new Date().getFullYear(),
       calMonth: new Date().getMonth(),
       selectedDate: '',
@@ -1961,18 +1456,11 @@
 
       setLoading(true);
       try {
-        const [auth, allMembers, schedules, newcomers, prayers, flashMeetings, bulletins, ads, links, updates, suggestions] = await Promise.all([
+        const [auth, allMembers, schedules, newcomers] = await Promise.all([
           checkAuth(STATE.pw),
           fetchCol('Members'),
           fetchCol('Schedules'),
           fetchCol('Newcomers'),
-          fetchCol('Prayers'),
-          fetchCol('FlashMeetings'),
-          fetchCol('Bulletins'),
-          fetchCol('Ads'),
-          fetchCol('Links'),
-          fetchCol('Updates'),
-          fetchCol('Suggestions')
         ]);
 
         STATE.auth = auth;
@@ -1996,25 +1484,6 @@
 
         STATE.schedules = schedules.filter(s => s['공개범위'] === '리더십전용' ? (auth.valid && auth.isLeader) : true);
         STATE.newcomers = newcomers.filter(n => n['상태'] !== '수료');
-
-        // 최근 7일 이내 기도제목만 필터링
-        const sevenDaysAgo = new Date();
-        sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7);
-        STATE.prayers = prayers
-          .filter(p => !p['등록일시'] || new Date(p['등록일시'].replace(' ', 'T')) >= sevenDaysAgo)
-          .sort((a, b) => String(b['등록일시'] || '').localeCompare(String(a['등록일시'] || '')));
-
-        STATE.flashMeetings = flashMeetings.sort((a, b) => String(b['등록일시'] || '').localeCompare(String(a['등록일시'] || '')));
-        STATE.bulletins = bulletins.sort((a, b) => String(b['예배날짜'] || '').localeCompare(String(a['예배날짜'] || '')));
-
-        const todayStr = todayFormatted();
-        STATE.ads = ads
-          .filter(a => !a['마감일'] || String(a['마감일']) >= todayStr)
-          .sort((a, b) => String(b['등록일시'] || '').localeCompare(String(a['등록일시'] || '')));
-
-        STATE.links = links.sort((a, b) => String(a['등록일시'] || '').localeCompare(String(b['등록일시'] || '')));
-        STATE.updates = updates.sort((a, b) => String(b['작성일시'] || '').localeCompare(String(a['작성일시'] || '')));
-        STATE.suggestions = (suggestions || []).sort((a, b) => String(b['등록일시'] || '').localeCompare(String(a['등록일시'] || '')));
 
         // 최신 배포 버전 표기 동기화
         const ver = STATE.updates.length ? STATE.updates[0]['버전'] : 'v2.2.0';
@@ -2049,19 +1518,11 @@
         updateScheduleRedDot();
         populateGroupSelects();
         renderHome();
-        renderMySuggestions();
         renderMembers();
         renderCalendar();
         renderNewcomers();
-        renderNews();
-        renderPrayerAndFlash();
-        renderLinksTab();
         loadPlaygroundGroupMembers();
-        initYouthWordle();
-        initBombGame();
         if (auth.valid && auth.isLeader) renderLeadershipTab();
-        renderLeaderSuggestions();
-        updateLeaderTabAlertBadge();
       } finally {
         setLoading(false);
       }
@@ -2086,16 +1547,13 @@
       document.getElementById('btnAddMember').style.display = (a.valid && a.level >= 2) ? 'inline-flex' : 'none';
       document.getElementById('btnAddSchedule').style.display = (a.valid && a.level >= 2) ? 'inline-flex' : 'none';
       document.getElementById('btnAddNewcomer').style.display = (a.valid && a.level >= 2) ? 'inline-flex' : 'none';
-      document.getElementById('btnAddLink').style.display = (a.valid && a.level >= 2) ? 'inline-flex' : 'none';
       document.getElementById('btnToggleAttMode').style.display = (a.valid && a.level >= 3) ? 'inline-flex' : 'none';
 
       const isLeader = a.valid && a.isLeader;
       document.getElementById('leaderTabBtn').style.display = isLeader ? 'block' : 'none';
       document.getElementById('legendLeader').style.display = isLeader ? 'inline' : 'none';
       document.getElementById('optLeaderSchedule').style.display = isLeader ? 'block' : 'none';
-      document.getElementById('btnAddBulletin').style.display = isLeader ? 'inline-flex' : 'none';
 
-      document.getElementById('btnAddUpdate').style.display = (a.valid && a.isSuperAdmin) ? 'inline-flex' : 'none';
       document.getElementById('adminCleanupBox').style.display = (a.valid && a.isPastorOrAdmin) ? 'block' : 'none';
     }
 
@@ -2133,7 +1591,6 @@
     /* ==================== [JS 9. 팝업 모달 열기/닫기] ==================== */
     window.openModal = function (id) {
       const defName = localStorage.getItem('vv_pref_name') || '';
-      if (id === 'adModal') document.getElementById('adAuthor').value = defName;
       document.getElementById(id).classList.add('open');
     };
     window.closeModal = function (id) { document.getElementById(id).classList.remove('open'); };
@@ -2252,7 +1709,7 @@
     };
 
     function updateThemeSelectorUI(activeTheme) {
-      const selectEl = document.getElementById('themeSelectorDropdown');
+      const selectEl = document.getElementById('appThemeSelect');
       if (selectEl && selectEl.value !== activeTheme) {
         selectEl.value = activeTheme;
       }
@@ -2287,23 +1744,6 @@
         if (dt && dt < cutoff90) { await deleteDoc(d.ref); count++; }
       }
 
-      // 2. 기도제목 7일 만료 삭제
-      const sevenDaysAgo = new Date();
-      sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7);
-      const pSnap = await getDocs(collection(db, 'Prayers'));
-      for (const d of pSnap.docs) {
-        const dt = d.data()['등록일시'];
-        if (dt && new Date(dt.replace(' ', 'T')) < sevenDaysAgo) { await deleteDoc(d.ref); count++; }
-      }
-
-      // 3. 마감일 지난 광고 삭제
-      const todayStr = todayFormatted();
-      const aSnap = await getDocs(collection(db, 'Ads'));
-      for (const d of aSnap.docs) {
-        const dl = d.data()['마감일'];
-        if (dl && String(dl) < todayStr) { await deleteDoc(d.ref); count++; }
-      }
-
       setLoading(false);
       alert(`만료된 데이터 ${count}건이 일괄 정리되었습니다.`);
       await loadAllData();
@@ -2313,8 +1753,6 @@
     function renderHome() {
       document.getElementById('statActiveMembers').textContent = STATE.activeMemberCount + '명';
       document.getElementById('statNewcomers').textContent = STATE.newcomers.length + '명';
-      document.getElementById('statFlash').textContent = STATE.flashMeetings.length + '건';
-      document.getElementById('statPrayers').textContent = STATE.prayers.length + '건';
 
       // 새가족 & 최근 14일 이내 복귀 청년 배너
       const welcomeBanner = document.getElementById('homeWelcomeBanner');
@@ -2385,15 +1823,6 @@
         bdayBox.innerHTML = todayBannerHtml + monthBadgesHtml;
       }
       /* ▲▲▲ [기능 추가: 홈 화면 당일 생일자 상단 강조 표시] 끝 ▲▲▲ */
-
-      // 최신 주보 및 광고 한 줄 요약
-      const latestBul = STATE.bulletins[0];
-      const latestAd = STATE.ads[0];
-      let previewHtml = '';
-      if (latestBul) previewHtml += `<div style="margin-bottom:6px;">📖 <strong>최신 주보:</strong> ${latestBul['제목']} (${latestBul['예배날짜']})</div>`;
-      if (latestAd) previewHtml += `<div>📢 <strong>최신 광고:</strong> [${latestAd['말머리']}] ${latestAd['제목']}</div>`;
-      document.getElementById('homeNewsPreview').innerHTML = previewHtml || '<span style="color:var(--text-muted); font-size:13px;">등록된 최신 소식이 없습니다.</span>';
-    }
     
     /* ==================== [JS 14. 명단 정렬 및 목장 필터 옵션 세팅] ==================== */
     function sortMembersByRoleAndName(list) {
@@ -2422,9 +1851,6 @@
       if (STATE.selectedGroupFilter !== '전체' && onlyGroups.includes(STATE.selectedGroupFilter)) {
         pgSel.value = STATE.selectedGroupFilter;
       }
-
-      document.getElementById('wordleModeSelect').innerHTML = `<option value="ALL">전체 청년부 대상</option>` +
-        onlyGroups.map(g => `<option value="${g}">${g} 전용 워들</option>`).join('');
 
       document.getElementById('allMemberDatalist').innerHTML = STATE.members.map(m => `<option value="${m['이름']}">`).join('');
     }
@@ -2871,7 +2297,6 @@
           return bNorm && bNorm.slice(5) === `${mmStr}-${ddStr}`;
         });
         const { spanSchedules, singleSchedules } = getSchedulesForDate(dateStr);
-        const buls = STATE.bulletins.filter(b => normalizeYMD(b['예배날짜']) === dateStr);
 
         // 2일 이상 기간 일정 -> 달력 칸을 가로지르는 연속 라인 바
         const spanBarsHtml = spanSchedules.length ? `
@@ -2901,7 +2326,6 @@
           chipsHtml += `<div class="cal-chip ${isL ? 'chip-leader' : 'chip-event'}">${isL ? '🔒' : '📅'} ${ev['제목']}</div>`;
           dotsHtml += `<span class="dot" style="background:${isL ? '#7c3aed' : '#2563eb'};"></span>`;
         });
-        buls.forEach(() => { chipsHtml += `<div class="cal-chip chip-bul">📖 주보</div>`; dotsHtml += `<span class="dot" style="background:#ef4444;"></span>`; });
 
         html += `
           <div class="cal-cell ${dateStr === todayStr ? 'today' : ''} ${dateStr === STATE.selectedDate ? 'selected' : ''}" onclick="selectCalDate('${dateStr}')">
@@ -3028,7 +2452,6 @@
       });
       const { spanSchedules, singleSchedules } = getSchedulesForDate(normDate);
       const events = [...spanSchedules, ...singleSchedules];
-      const buls = STATE.bulletins.filter(b => normalizeYMD(b['예배날짜']) === normDate);
       const dday = calcDDayLabel(normDate);
       const weekday = getKoreanWeekday(normDate);
 
@@ -3067,15 +2490,6 @@
                 <button class="btn btn-outline btn-sm" style="background:#FEE500; color:#191919; border-color:#FEE500; font-weight:700;" onclick="shareSingleScheduleToKakao('${encodedEv}')">💬 카톡</button>
               </div>
             ` : ''}
-          </div>
-        `);
-      });
-
-      buls.forEach(bu => {
-        items.push(`
-          <div style="padding-top:4px;">
-            📖 <strong>${bu['제목']}</strong>
-            ${bu['이미지URL'] ? `<a href="${bu['이미지URL']}" target="_blank" class="badge b-red" style="text-decoration:none;">주보 열기 ↗</a>` : ''}
           </div>
         `);
       });
@@ -3206,7 +2620,7 @@
 
       const lines = [`📅 [비전마을 ${dateStr}(${weekday}) 안내 | ${dday}]`];
       publicEvents.forEach(ev => {
-        const periodLabel = ev._endDate && ev._endDate > ev._endDate ? ` [${ev._startDate} ~ ${ev._endDate}]` : '';
+        const periodLabel = ev._endDate && ev._endDate > ev._startDate ? ` [${ev._startDate} ~ ${ev._endDate}]` : '';
         lines.push(`• 📌 ${ev['제목']}${periodLabel}${ev['시간'] ? ` (${ev['시간']})` : ''}`);
       });
       bdays.forEach(b => {
@@ -3275,657 +2689,7 @@
       await loadAllData();
     };
 
-    /* ==================== [JS 22. 소식 · 주보(삭제 포함) · 자유 광고 · 업데이트 노트 렌더링] ==================== */
-    function renderNews() {
-      const canManageBulletin = STATE.auth.valid && STATE.auth.isLeader;
-
-      document.getElementById('bulletinsList').innerHTML = STATE.bulletins.slice(0, 4).map(b => {
-        const urls = parseImageUrls(b['이미지URL']);
-        const btnsHtml = urls.map((u, idx) =>
-          `<a href="${u}" target="_blank" class="btn btn-outline btn-sm">${urls.length > 1 ? `${idx + 1}면 열기 ↗` : '주보 열기 ↗'}</a>`
-        ).join(' ');
-        const docId = b['_docId'] || b['주보ID'];
-        const safeTitle = String(b['제목'] || '').replace(/'/g, "\\'");
-
-        return `
-          <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid var(--border); gap:8px; flex-wrap:wrap;">
-            <div>
-              <strong>${b['제목']}</strong>
-              <div style="font-size:12px; color:var(--text-muted);">${b['예배날짜']} · 등록: ${b['등록자']}</div>
-            </div>
-            <div style="display:flex; gap:4px; flex-wrap:wrap; align-items:center;">
-              ${btnsHtml}
-              <!-- ▼▼▼ [기능 추가: 주간 주보 카카오톡 공유 버튼] 시작 ▼▼▼ -->
-              <button type="button" class="btn btn-outline btn-sm" style="background:#FEE500; color:#191919; border-color:#FEE500; font-weight:700;" onclick="shareBulletinToKakao('${docId}')">💬 카톡 공유</button>
-              <!-- ▲▲▲ [기능 추가: 주간 주보 카카오톡 공유 버튼] 끝 ▲▲▲ -->
-              ${canManageBulletin ? `<button type="button" class="btn btn-danger btn-sm" onclick="deleteBulletin('${docId}', '${safeTitle}')">삭제</button>` : ''}
-            </div>
-          </div>
-        `;
-      }).join('') || '<div style="color:var(--text-muted); font-size:13px;">등록된 주보가 없습니다.</div>';
-
-      document.getElementById('adsGrid').innerHTML = STATE.ads.map(a => {
-        let schList = [];
-        try { schList = JSON.parse(a['일정목록JSON'] || '[]'); } catch (e) {}
-        const contactInfo = [a['문의담당자'], a['문의연락처']].filter(Boolean).join(' · ');
-        const adDocId = a['_docId'] || a['광고ID'];
-
-        return `
-          <div class="card" style="margin-bottom:0;">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; gap:6px;">
-              <span class="badge b-blue">${a['말머리']}</span>
-              <div style="display:flex; gap:4px; align-items:center;">
-                <!-- ▼▼▼ [기능 추가: 청년부 자유 광고 카카오톡 공유 버튼] 시작 ▼▼▼ -->
-                <button type="button" class="btn btn-outline btn-sm" style="padding:3px 7px; font-size:11px; background:#FEE500; color:#191919; border-color:#FEE500; font-weight:700;" onclick="shareAdToKakao('${adDocId}')">💬 카톡</button>
-                <!-- ▲▲▲ [기능 추가: 청년부 자유 광고 카카오톡 공유 버튼] 끝 ▲▲▲ -->
-                <button class="btn btn-outline btn-sm" style="padding:3px 7px; font-size:11px;" onclick="promptDeleteAd('${a['_docId']}', '${a['삭제비밀번호']}')">삭제</button>
-              </div>
-            </div>
-            <strong style="display:block; margin-bottom:4px;">${a['제목']}</strong>
-            <p style="font-size:13px; color:var(--text-muted); white-space:pre-line; margin-bottom:8px;">${a['내용']}</p>
-            ${schList.length ? `
-              <div style="background:var(--primary-soft); padding:7px 9px; border-radius:8px; font-size:11.5px; margin-bottom:8px; color:var(--primary);">
-                <strong>📅 연동 일정:</strong><br>
-                ${schList.map(s => `• ${s.date}${s.time ? ' ' + s.time : ''}${s.loc ? ' (' + s.loc + ')' : ''}`).join('<br>')}
-              </div>
-            ` : ''}
-            ${contactInfo ? `<div style="font-size:12px; font-weight:700; color:var(--accent); margin-bottom:6px;">📞 문의처: ${contactInfo}</div>` : ''}
-            ${parseImageUrls(a['이미지URL']).map(u => `<img src="${u}" style="width:100%; border-radius:10px; margin-bottom:8px; max-height:260px; object-fit:cover;" />`).join('')}
-            <div style="font-size:11.5px; color:var(--text-muted);">작성자: ${a['작성자']} ${a['마감일'] ? `· 마감: ${a['마감일']}` : ''}</div>
-          </div>
-        `;
-      }).join('') || '<div style="color:var(--text-muted); font-size:13px;">게시된 청년부 광고가 없습니다.</div>';
-
-      const upds = STATE.updates || [];
-      if (!upds.length) { document.getElementById('updatesContainer').innerHTML = '<div style="color:var(--text-muted);">등록된 업데이트 노트가 없습니다.</div>'; return; }
-      const latest = upds[0], past = upds.slice(1);
-      let updHtml = `
-        <div style="background:var(--primary-soft); padding:14px; border-radius:12px; margin-bottom:10px;">
-          <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
-            <span class="badge b-blue">${latest['버전']}</span>
-            <strong>${latest['업데이트이름']}</strong>
-            <span style="font-size:11.5px; color:var(--text-muted); margin-left:auto;">${latest['작성일시'] || ''}</span>
-          </div>
-          <div style="font-size:13.5px; white-space:pre-line;">${latest['내용']}</div>
-        </div>
-      `;
-      if (past.length) {
-        updHtml += past.map(p => `
-          <details style="border:1px solid var(--border); border-radius:10px; padding:10px 12px; margin-bottom:6px;">
-            <summary style="cursor:pointer; font-weight:700; font-size:13.5px;">
-              <span class="badge b-amber" style="margin-right:6px;">${p['버전']}</span> ${p['업데이트이름']}
-            </summary>
-            <div style="margin-top:8px; padding-top:8px; border-top:1px solid var(--border); font-size:13px; white-space:pre-line; color:var(--text-muted);">${p['내용']}</div>
-          </details>
-        `).join('');
-      }
-      document.getElementById('updatesContainer').innerHTML = updHtml;
-    }
-
-    /* ▼▼▼ [기능 추가: 주간 주보 및 청년부 자유 광고 카카오톡 카드 공유 함수] 시작 ▼▼▼ */
-    window.shareBulletinToKakao = function (bulId) {
-      if (!ensureKakaoInit()) return;
-      const bul = (STATE.bulletins || []).find(b => (b['_docId'] || b['주보ID']) === bulId);
-      if (!bul) return;
-
-      const newsUrl = `${window.location.origin}${window.location.pathname}?tab=news`;
-      const desc = `🗓️ 예배일: ${bul['예배날짜'] || ''}\n비전마을 주간 주보 및 공동체 소식을 확인해 주세요!`;
-
-      Kakao.Share.sendDefault({
-        objectType: 'feed',
-        content: {
-          title: `📖 [비전마을 주보] ${bul['제목']}`,
-          description: desc,
-          imageUrl: 'https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=800&q=80',
-          link: { mobileWebUrl: newsUrl, webUrl: newsUrl }
-        },
-        buttons: [
-          {
-            title: '주보 보러 가기',
-            link: { mobileWebUrl: newsUrl, webUrl: newsUrl }
-          }
-        ]
-      });
-    };
-
-    window.shareAdToKakao = function (adId) {
-      if (!ensureKakaoInit()) return;
-      const ad = (STATE.ads || []).find(a => (a['_docId'] || a['광고ID']) === adId);
-      if (!ad) return;
-
-      const newsUrl = `${window.location.origin}${window.location.pathname}?tab=news`;
-      let schList = [];
-      try { schList = JSON.parse(ad['일정목록JSON'] || '[]'); } catch (e) {}
-
-      const firstSch = schList[0]
-        ? `📅 일정: ${schList[0].date}${schList[0].time ? ' ' + schList[0].time : ''}${schList[0].loc ? ` (${schList[0].loc})` : ''}${schList.length > 1 ? ` 외 ${schList.length - 1}건` : ''}`
-        : '';
-      const contactInfo = [ad['문의담당자'], ad['문의연락처']].filter(Boolean).join(' · ');
-      const shortBody = String(ad['내용'] || '').replace(/\n+/g, ' ').slice(0, 70);
-
-      const desc = [
-        shortBody,
-        firstSch,
-        contactInfo ? `📞 문의: ${contactInfo}` : ''
-      ].filter(Boolean).join('\n');
-
-      // 광고에 첨부된 첫 번째 이미지가 있으면 썸네일로 우선 사용, 없으면 기본 이미지 사용
-      const adImages = parseImageUrls(ad['이미지URL']);
-      const thumbUrl = adImages[0] || 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800&q=80';
-
-      Kakao.Share.sendDefault({
-        objectType: 'feed',
-        content: {
-          title: `📢 [${ad['말머리']}] ${ad['제목']}`,
-          description: desc,
-          imageUrl: thumbUrl,
-          link: { mobileWebUrl: newsUrl, webUrl: newsUrl }
-        },
-        buttons: [
-          {
-            title: '자세히 보기',
-            link: { mobileWebUrl: newsUrl, webUrl: newsUrl }
-          }
-        ]
-      });
-    };
-    /* ▲▲▲ [기능 추가: 주간 주보 및 청년부 자유 광고 카카오톡 카드 공유 함수] 끝 ▲▲▲ */
-
-    /* ==================== [JS 23. 주간 주보 업로드 및 삭제] ==================== */
-    window.submitBulletin = async function () {
-      const date = document.getElementById('bulDate').value;
-      const title = document.getElementById('bulTitle').value.trim();
-      const files = document.getElementById('bulFile').files;
-      if (!date || !title) return alert('날짜와 제목을 입력해 주세요.');
-      setLoading(true);
-      try {
-        const customName = `주보_${date}_${title}`;
-        const urls = await uploadMultipleFilesToDrive(files, 'bulletin', customName);
-        const storedUrl = urls.length > 1 ? JSON.stringify(urls) : (urls[0] || '');
-        const id = 'BUL_' + Date.now();
-        await setDoc(doc(db, 'Bulletins', id), {
-          주보ID: id, 예배날짜: date, 제목: title, 이미지URL: storedUrl,
-          등록자: STATE.auth.name || '리더십', 등록일시: nowFormatted()
-        });
-        alert(`주간 주보(${urls.length}장)가 구글 드라이브에 저장되고 포털에 게시되었습니다!`);
-        document.getElementById('bulFile').value = '';
-        closeModal('bulletinModal');
-        await loadAllData();
-      } catch (e) {
-        alert('업로드 오류: ' + e.message);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    // 리더십 권한 전용 주보 삭제 (포털 목록 및 달력 🔴 주보 표시 즉시 반영)
-    window.deleteBulletin = async function (docId, title) {
-      if (!(STATE.auth.valid && STATE.auth.isLeader)) {
-        return alert('리더십 권한이 필요합니다.');
-      }
-      if (!docId) return alert('삭제할 주보 ID를 찾을 수 없습니다.');
-      if (!confirm(`[${title}] 주보를 삭제할까요?\n삭제 후에는 복구할 수 없으며 달력의 주보 표시도 함께 사라집니다.`)) return;
-
-      setLoading(true);
-      try {
-        await deleteDoc(doc(db, 'Bulletins', docId));
-        alert('주보가 삭제되었습니다.');
-        await loadAllData();
-      } catch (e) {
-        alert('주보 삭제 중 오류가 발생했습니다: ' + e.message);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    /* ==================== [JS 24. 청년부 자유 광고 · 다회차 일정 연동 · 업데이트 노트] ==================== */
-    window.openAdModal = function () {
-      document.getElementById('adAuthor').value = localStorage.getItem('vv_pref_name') || '';
-      document.getElementById('adContactName').value = localStorage.getItem('vv_pref_name') || '';
-      document.getElementById('adContactPhone').value = '';
-      document.getElementById('adScheduleRows').innerHTML = '';
-      addAdScheduleRow();
-      openModal('adModal');
-    };
-
-    window.addAdScheduleRow = function () {
-      const container = document.getElementById('adScheduleRows');
-      const row = document.createElement('div');
-      row.className = 'ad-sch-row';
-      row.style.cssText = 'display:grid; grid-template-columns:1.2fr 1fr 1fr auto; gap:4px; margin-bottom:6px; align-items:center;';
-      row.innerHTML = `
-        <input type="date" class="ad-sch-date" style="margin-bottom:0; padding:6px 8px; font-size:12px;" />
-        <input type="text" class="ad-sch-time" placeholder="시간(예: 19시)" style="margin-bottom:0; padding:6px 8px; font-size:12px;" />
-        <input type="text" class="ad-sch-loc" placeholder="장소" style="margin-bottom:0; padding:6px 8px; font-size:12px;" />
-        <button type="button" class="icon-btn" style="padding:5px 8px;" onclick="this.parentElement.remove()">✕</button>
-      `;
-      container.appendChild(row);
-    };
-
-    window.submitAd = async function () {
-      const tag = document.getElementById('adTag').value;
-      const title = document.getElementById('adTitle').value.trim();
-      const content = document.getElementById('adContent').value.trim();
-      const author = document.getElementById('adAuthor').value.trim();
-      const deletePw = document.getElementById('adDelPw').value.trim();
-      const contactName = document.getElementById('adContactName').value.trim();
-      const contactPhone = document.getElementById('adContactPhone').value.trim();
-
-      if (!title || !content || !author || !deletePw) return alert('제목, 내용, 작성자, 삭제 비밀번호를 모두 입력해 주세요.');
-
-      // 다회차 일정 수집
-      const schRows = Array.from(document.querySelectorAll('#adScheduleRows .ad-sch-row'));
-      const scheduleItems = [];
-      schRows.forEach(r => {
-        const d = normalizeYMD(r.querySelector('.ad-sch-date').value);
-        const t = r.querySelector('.ad-sch-time').value.trim();
-        const l = r.querySelector('.ad-sch-loc').value.trim();
-        if (d) scheduleItems.push({ date: d, time: t, loc: l });
-      });
-
-      let deadline = document.getElementById('adDeadline').value;
-      if (!deadline && scheduleItems.length > 0) {
-        const maxDate = scheduleItems.map(s => s.date).sort().pop();
-        deadline = maxDate;
-      }
-
-      setLoading(true);
-      try {
-        const files = document.getElementById('adFile').files;
-        const customName = `광고_${title}_${author}`;
-        const urls = await uploadMultipleFilesToDrive(files, 'ad', customName);
-        const fileUrl = urls.length > 1 ? JSON.stringify(urls) : (urls[0] || '');
-        const id = 'ADS_' + Date.now();
-        const contactSummary = [contactName, contactPhone].filter(Boolean).join(' / ');
-
-        await setDoc(doc(db, 'Ads', id), {
-          광고ID: id, 말머리: tag, 제목: title, 내용: content,
-          일정목록JSON: JSON.stringify(scheduleItems),
-          문의담당자: contactName, 문의연락처: contactPhone,
-          작성자: author, 삭제비밀번호: deletePw, 이미지URL: fileUrl,
-          마감일: deadline, 등록일시: nowFormatted()
-        });
-
-        // 입력한 모든 회차를 Schedules 컬렉션에 자동 등록
-        for (let i = 0; i < scheduleItems.length; i++) {
-          const item = scheduleItems[i];
-          const schId = `SCH_AD_${id}_${i}`;
-          await setDoc(doc(db, 'Schedules', schId), {
-            일정ID: schId,
-            연동광고ID: id,
-            날짜: item.date,
-            제목: `📢 ${title}`,
-            시간: item.time,
-            장소: item.loc,
-            문의처: contactSummary,
-            공개범위: '전체공개',
-            등록자: author,
-            등록일시: nowFormatted()
-          });
-        }
-
-        alert(scheduleItems.length
-          ? `청년부 광고와 연동 일정 ${scheduleItems.length}건이 달력에 함께 등록되었습니다!`
-          : '청년부 광고가 게시되었습니다!');
-        closeModal('adModal');
-        await loadAllData();
-      } catch (e) {
-        alert('업로드 오류: ' + e.message);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    window.promptDeleteAd = async function (docId, ownerPw) {
-      if (!(STATE.auth.valid && STATE.auth.isPastorOrAdmin)) {
-        const inputPw = prompt('글 등록 시 설정한 삭제 비밀번호를 입력하세요:');
-        if (inputPw === null) return;
-        if (String(inputPw).trim() !== String(ownerPw).trim()) return alert('삭제 비밀번호가 일치하지 않습니다.');
-      } else {
-        if (!confirm('교역자/관리자 권한으로 이 광고와 연동된 달력 일정을 함께 삭제할까요?')) return;
-      }
-
-      setLoading(true);
-      try {
-        await deleteDoc(doc(db, 'Ads', docId));
-        // 연동된 Schedules 일정도 함께 삭제
-        const linkedSnap = await getDocs(query(collection(db, 'Schedules'), where('연동광고ID', '==', docId)));
-        for (const d of linkedSnap.docs) {
-          await deleteDoc(d.ref);
-        }
-        alert('게시글과 연동된 달력 일정이 함께 삭제되었습니다.');
-        await loadAllData();
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    window.submitUpdateNote = async function () {
-      const version = document.getElementById('updVersion').value.trim();
-      const title = document.getElementById('updTitle').value.trim();
-      const content = document.getElementById('updContent').value.trim();
-      if (!version || !title || !content) return alert('모든 항목을 입력해 주세요.');
-      const id = 'UPD_' + Date.now();
-      await setDoc(doc(db, 'Updates', id), {
-        업데이트ID: id, 버전: version, 업데이트이름: title, 내용: content, 작성일시: nowFormatted()
-      });
-      alert('업데이트 노트가 저장되었습니다.');
-      closeModal('updateModal');
-      await loadAllData();
-    };
-
-    /* ==================== [JS 25. 번개모임 · 중보기도 렌더링 및 개설 · 참여 · 초대 복사] ==================== */
-    // 번개모임 일시 경과 여부 판별
-    function isFlashExpired(f) {
-      if (f['마감여부'] === true || f['상태'] === '완료') return true;
-      const dStr = normalizeYMD(f['모임날짜'] || '');
-      if (!dStr || dStr.length < 10) return false;
-      const tStr = String(f['모임시간'] || '23:59').trim();
-      const [y, m, d] = dStr.split('-').map(Number);
-      const [hh, mm] = tStr.includes(':') ? tStr.split(':').map(Number) : [23, 59];
-      const eventDate = new Date(y, m - 1, d, hh || 23, mm || 59);
-      return new Date() > eventDate;
-    }
-
-    function renderPrayerAndFlash() {
-      const myName = (localStorage.getItem('vv_pref_name') || '').trim();
-
-      // 진행 중 모임 우선, 완료 모임 하단 배치
-      const sortedFlash = [...STATE.flashMeetings].sort((a, b) => {
-        const expA = isFlashExpired(a) ? 1 : 0;
-        const expB = isFlashExpired(b) ? 1 : 0;
-        if (expA !== expB) return expA - expB;
-        return String(b['등록일시'] || '').localeCompare(String(a['등록일시'] || ''));
-      });
-
-      document.getElementById('flashGrid').innerHTML = sortedFlash.map(f => {
-        let parts = [];
-        try { parts = JSON.parse(f['참여자목록'] || '[]'); } catch (e) {}
-        const isUnlim = String(f['최대인원']) === '무제한';
-        const capText = isUnlim ? `참여 ${parts.length}명 / ∞` : `참여 ${parts.length}/${f['최대인원']}명`;
-        const flashKey = f['ID'] || f['_docId'];
-        const expired = isFlashExpired(f);
-        const alreadyJoined = myName && parts.includes(myName);
-
-        let actionBtnHtml = '';
-        if (expired) {
-          actionBtnHtml = `<button class="btn btn-outline btn-sm" style="flex:1; opacity:0.75;" onclick="alert('이미 날짜와 시간이 지나 완료(마감)된 번개 모임입니다 😊')">✅ 모임 완료 (마감)</button>`;
-        } else if (alreadyJoined) {
-          actionBtnHtml = `<button class="btn btn-success btn-sm" style="flex:1;" onclick="handleJoinFlash('${f['_docId']}')">✅ 신청 완료 (추가/확인)</button>`;
-        } else {
-          actionBtnHtml = `<button class="btn btn-primary btn-sm" style="flex:1;" onclick="handleJoinFlash('${f['_docId']}')">🙋‍♂️ 참여 신청</button>`;
-        }
-
-        return `
-          <div class="card" id="flash-card-${flashKey}" style="margin-bottom:0; ${expired ? 'opacity:0.68; background:var(--surface-sub);' : ''}">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; gap:6px;">
-              <strong>⚡ ${f['제목']}</strong>
-              ${expired
-                ? `<span class="badge b-red">✅ 모임 완료</span>`
-                : `<span class="badge ${isUnlim ? 'b-green' : 'b-blue'}">${capText}</span>`}
-            </div>
-            <div style="font-size:12.5px; color:var(--text-muted); margin-bottom:8px;">
-              🕒 ${f['일시']} · 📍 ${f['장소']}<br>
-              개설: ${f['개설자']} | 참여자: ${parts.join(', ')}
-              ${f['설명'] ? `<div style="margin-top:4px; color:var(--text);">💬 ${f['설명']}</div>` : ''}
-            </div>
-            <div style="display:flex; gap:6px; flex-wrap:wrap;">
-              ${actionBtnHtml}
-              <button class="btn btn-outline btn-sm" onclick="copyFlashInvite('${f['_docId']}')">📋 복사</button>
-              <!-- ▼▼▼ [기능 추가: 번개모임 카카오톡 초대 카드 공유 버튼] 시작 ▼▼▼ -->
-              ${!expired ? `<button type="button" class="btn btn-outline btn-sm" style="background:#FEE500; color:#191919; border-color:#FEE500; font-weight:700;" onclick="shareFlashToKakao('${f['_docId']}')">💬 카톡</button>` : ''}
-              <!-- ▲▲▲ [기능 추가: 번개모임 카카오톡 초대 카드 공유 버튼] 끝 ▲▲▲ -->
-            </div>
-          </div>
-        `;
-      }).join('') || '<div style="color:var(--text-muted); font-size:13px;">진행 중인 번개모임이 없습니다.</div>';
-
-      document.getElementById('prayersList').innerHTML = STATE.prayers.map(p => `
-        <div style="padding:12px 0; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; gap:10px;">
-          <div>
-            <strong>${p['작성자']}</strong>
-            <div style="font-size:13.5px; margin-top:2px;">${p['내용']}</div>
-          </div>
-          <button class="btn btn-outline btn-sm" onclick="handleAmen('${p['_docId']}', ${Number(p['아멘수']) || 0})">🙏 아멘 ${p['아멘수'] || 0}</button>
-        </div>
-      `).join('') || '<div style="color:var(--text-muted); font-size:13px;">이번 주 나눈 기도제목이 없습니다.</div>';
-    }
-
-    /* ▼▼▼ [기능 추가: 번개모임 카카오톡 초대 카드 공유 함수] 시작 ▼▼▼ */
-    window.shareFlashToKakao = function (docId) {
-      if (!ensureKakaoInit()) return;
-      const f = STATE.flashMeetings.find(item => item['_docId'] === docId);
-      if (!f) return;
-
-      let parts = [];
-      try { parts = JSON.parse(f['참여자목록'] || '[]'); } catch (e) {}
-      const isUnlim = String(f['최대인원']) === '무제한';
-      const capText = isUnlim ? `${parts.length}명 참여 중 (무제한)` : `${parts.length}/${f['최대인원']}명 참여 중`;
-
-      const baseUrl = window.location.origin + window.location.pathname;
-      const flashKey = encodeURIComponent(f['ID'] || f['_docId']);
-      const directLink = `${baseUrl}?tab=prayer&flash=${flashKey}`;
-
-      const descLines = [
-        `🕒 일시: ${f['일시'] || ''}`,
-        f['장소'] ? `📍 장소: ${f['장소']}` : '',
-        `👥 현황: ${capText} (개설: ${f['개설자'] || ''})`,
-        f['설명'] ? `💬 ${String(f['설명']).replace(/\n+/g, ' ').slice(0, 60)}` : ''
-      ].filter(Boolean).join('\n');
-
-      Kakao.Share.sendDefault({
-        objectType: 'feed',
-        content: {
-          title: `⚡ [비전마을 번개초대] ${f['제목']}`,
-          description: descLines,
-          imageUrl: 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800&q=80',
-          link: { mobileWebUrl: directLink, webUrl: directLink }
-        },
-        buttons: [
-          {
-            title: '번개 참여하러 가기',
-            link: { mobileWebUrl: directLink, webUrl: directLink }
-          }
-        ]
-      });
-    };
-    /* ▲▲▲ [기능 추가: 번개모임 카카오톡 초대 카드 공유 함수] 끝 ▲▲▲ */
-
-    window.copyFlashInvite = async function (docId) {
-      const f = STATE.flashMeetings.find(item => item['_docId'] === docId);
-      if (!f) return;
-
-      let parts = [];
-      try { parts = JSON.parse(f['참여자목록'] || '[]'); } catch (e) {}
-      const isUnlim = String(f['최대인원']) === '무제한';
-      const capText = isUnlim ? `${parts.length}명 참여 중 (인원 무제한)` : `${parts.length}/${f['최대인원']}명`;
-
-      const baseUrl = window.location.origin + window.location.pathname;
-      const flashKey = encodeURIComponent(f['ID'] || f['_docId']);
-      const directLink = `${baseUrl}?tab=prayer&flash=${flashKey}`;
-
-      const copyText = [
-        `⚡ [비전마을 번개모임 초대]`,
-        `📌 ${f['제목']}`,
-        `🕒 일시: ${f['일시']}`,
-        `📍 장소: ${f['장소']}`,
-        `👥 현황: ${capText} (${parts.join(', ')})`,
-        f['설명'] ? `💬 안내: ${f['설명']}` : '',
-        ``,
-        `👉 바로 참여하기: ${directLink}`
-      ].filter(line => line !== null).join('\n').replace(/\n{3,}/g, '\n\n');
-
-      try {
-        await navigator.clipboard.writeText(copyText);
-        alert('📋 번개모임 초대 문구와 바로가기 링크가 복사되었습니다!');
-      } catch (err) {
-        prompt('아래 내용을 복사해서 공유해 주세요:', copyText);
-      }
-    };
-
-    window.openFlashCreateModal = function () {
-      document.getElementById('flHost').value = localStorage.getItem('vv_pref_name') || '';
-      document.getElementById('flDate').value = todayFormatted();
-      openModal('flashCreateModal');
-    };
-
-    window.submitFlashCreate = async function () {
-      const title = document.getElementById('flTitle').value.trim();
-      const fDate = normalizeYMD(document.getElementById('flDate').value);
-      const fTime = document.getElementById('flTimeOnly').value;
-      const host = document.getElementById('flHost').value.trim();
-      if (!title || !fDate || !host) return alert('필수 항목을 입력해 주세요.');
-      const isUnlim = document.getElementById('flUnlimited').checked;
-      const id = 'FLS_' + Date.now();
-      const weekday = getKoreanWeekday(fDate);
-      const displayTime = `${fDate}(${weekday}) ${fTime}`;
-
-      await setDoc(doc(db, 'FlashMeetings', id), {
-        ID: id, 제목: title, 모임날짜: fDate, 모임시간: fTime, 일시: displayTime,
-        장소: document.getElementById('flLoc').value.trim(),
-        최대인원: isUnlim ? '무제한' : (Number(document.getElementById('flMax').value) || 4),
-        참여자목록: JSON.stringify([host]), 개설자: host,
-        설명: document.getElementById('flDesc').value.trim(), 등록일시: nowFormatted()
-      });
-      alert('번개모임이 개설되었습니다!');
-      closeModal('flashCreateModal');
-      await loadAllData();
-    };
-
-    window.handleJoinFlash = async function (docId) {
-      const target = STATE.flashMeetings.find(f => f['_docId'] === docId);
-      if (!target) return;
-
-      if (isFlashExpired(target)) {
-        return alert('이미 날짜가 지나 완료(마감)된 번개 모임입니다 😊');
-      }
-
-      const defName = localStorage.getItem('vv_pref_name') || '';
-      const applicantName = prompt('참여 신청할 본인의 이름을 입력해 주세요 (비전마을 명단 확인):', defName);
-      if (applicantName === null) return;
-      const cleanName = applicantName.trim();
-      const exists = STATE.allMembersRaw.some(m => String(m['이름']).trim() === cleanName);
-      if (!exists) {
-        return alert('⚠️ 비전마을 명단에 등록되지 않은 이름입니다. 본명을 정확히 입력해 주세요.');
-      }
-
-      let parts = [];
-      try { parts = JSON.parse(target['참여자목록'] || '[]'); } catch (e) {}
-      if (parts.includes(cleanName)) {
-        return alert(`✅ ${cleanName}님은 이미 참여 신청이 완료된 모임입니다!`);
-      }
-      if (String(target['최대인원']) !== '무제한' && parts.length >= Number(target['최대인원'])) {
-        return alert('모집 인원이 마감되었습니다.');
-      }
-
-      parts.push(cleanName);
-      await updateDoc(doc(db, 'FlashMeetings', docId), { 참여자목록: JSON.stringify(parts) });
-      alert(`✅ ${cleanName}님, 번개모임 참여 신청이 완료되었습니다!`);
-      await loadAllData();
-    };
-
-    /* ==================== [JS 26. 유용한 사이트 바로가기 렌더링 · 등록 · 삭제] ==================== */
-    const LINK_COLOR_THEMES = {
-      youtube: { className: 'link-theme-youtube', badgeClass: 'b-red', label: '▶️ 유튜브' },
-      general: { className: 'link-theme-general', badgeClass: 'b-green', label: '🌐 사이트' },
-      blue:    { className: 'link-theme-blue',    badgeClass: 'b-blue',  label: '📋 신청·폼' },
-      purple:  { className: 'link-theme-purple',  badgeClass: 'b-purple',label: '📚 자료·노션' }
-    };
-
-    window.autoDetectLinkTheme = function (urlStr) {
-      const u = String(urlStr || '').toLowerCase();
-      const sel = document.getElementById('lnkTheme');
-      if (!sel) return;
-      if (u.includes('youtube.com') || u.includes('youtu.be')) {
-        sel.value = 'youtube';
-      } else if (u.includes('forms.gle') || u.includes('docs.google.com/forms')) {
-        sel.value = 'blue';
-      } else if (u.includes('notion.site') || u.includes('notion.so')) {
-        sel.value = 'purple';
-      } else {
-        sel.value = 'general';
-      }
-    };
-
-    function renderLinksTab() {
-      const canManage = STATE.auth.valid && STATE.auth.level >= 2;
-      const grid = document.getElementById('linksGrid');
-      if (!grid) return;
-
-      grid.innerHTML = STATE.links.map(l => {
-        const urlLower = String(l['URL'] || '').toLowerCase();
-        const themeKey = l['테마'] || ((urlLower.includes('youtube.com') || urlLower.includes('youtu.be')) ? 'youtube' : 'general');
-        const theme = LINK_COLOR_THEMES[themeKey] || LINK_COLOR_THEMES.general;
-
-        return `
-          <div class="link-card ${theme.className}">
-            <div>
-              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; gap:6px;">
-                <span class="badge ${theme.badgeClass}">${theme.label}</span>
-                ${canManage ? `<button class="btn btn-outline btn-sm" style="padding:2px 7px; font-size:11px;" onclick="deleteLinkItem('${l['_docId']}')">삭제</button>` : ''}
-              </div>
-              <strong style="font-size:15.5px; display:block; margin-bottom:4px;">${l['제목']}</strong>
-              <p style="font-size:13px; color:var(--text-muted); white-space:pre-line;">${l['설명'] || ''}</p>
-            </div>
-            <a href="${l['URL']}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="width:100%; justify-content:center; font-weight:800;">
-              🔗 사이트 바로가기 ↗
-            </a>
-          </div>
-        `;
-      }).join('') || '<div style="color:var(--text-muted); font-size:13px;">등록된 바로가기 링크가 없습니다. 리더십 인증 후 보드게임 아카이브나 교회 유튜브 링크를 추가해 보세요!</div>';
-    }
-
-    window.submitLinkSave = async function () {
-      const title = document.getElementById('lnkTitle').value.trim();
-      let url = document.getElementById('lnkUrl').value.trim();
-      const theme = document.getElementById('lnkTheme').value;
-      const desc = document.getElementById('lnkDesc').value.trim();
-
-      if (!title || !url) return alert('사이트 제목과 URL 주소를 입력해 주세요.');
-      if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
-
-      const id = 'LNK_' + Date.now();
-      await setDoc(doc(db, 'Links', id), {
-        링크ID: id, 제목: title, URL: url, 테마: theme, 설명: desc,
-        등록자: STATE.auth.name || '리더십', 등록일시: nowFormatted()
-      });
-      alert('바로가기 카드가 추가되었습니다!');
-      document.getElementById('lnkTitle').value = '';
-      document.getElementById('lnkUrl').value = '';
-      document.getElementById('lnkDesc').value = '';
-      closeModal('linkModal');
-      await loadAllData();
-    };
-
-    window.deleteLinkItem = async function (docId) {
-      if (!confirm('이 바로가기 카드를 삭제할까요?')) return;
-      await deleteDoc(doc(db, 'Links', docId));
-      await loadAllData();
-    };
-
-    /* ==================== [JS 27. 중보기도 등록 및 아멘 카운트] ==================== */
-    window.openPrayerCreateModal = function () {
-      document.getElementById('pryAuthor').value = localStorage.getItem('vv_pref_name') || '';
-      openModal('prayerModal');
-    };
-
-    window.submitPrayer = async function () {
-      const author = document.getElementById('pryAuthor').value.trim() || '익명 청년';
-      const content = document.getElementById('pryContent').value.trim();
-      if (!content) return alert('기도제목을 입력해 주세요.');
-      const id = 'PRY_' + Date.now();
-      await setDoc(doc(db, 'Prayers', id), { ID: id, 작성자: author, 내용: content, 아멘수: 0, 등록일시: nowFormatted() });
-      closeModal('prayerModal');
-      await loadAllData();
-    };
-
-    window.handleAmen = async function (docId, cur) {
-      await updateDoc(doc(db, 'Prayers', docId), { 아멘수: cur + 1 });
-      await loadAllData();
-    };
-
     /* ==================== [JS 28. 놀이터: 목장별 게임 (원판 룰렛 · 제비뽑기 · 발표순서)] ==================== */
-    window.switchPlaygroundMode = function (mode) {
       document.getElementById('pg-group').style.display = mode === 'group' ? 'block' : 'none';
       document.getElementById('pg-all').style.display = mode === 'all' ? 'block' : 'none';
       document.getElementById('pgTabGroupBtn').className = mode === 'group' ? 'btn btn-primary' : 'btn btn-outline';
@@ -4000,147 +2764,6 @@
           ${players.map((p, i) => `<div style="padding:4px 0;"><strong>${i + 1}번:</strong> ${p}</div>`).join('')}
         </div>
       `;
-    };
-
-    /* ==================== [JS 29. 놀이터: 전체 미니게임 (청년 워들 · 블라인드 스톱워치 · 반응속도 · 시한폭탄)] ==================== */
-    window.selectToyGame = function (toy, btn) {
-      ['wordle', 'stopwatch', 'reaction', 'bomb'].forEach(t => {
-        document.getElementById('toy-' + t).style.display = t === toy ? 'block' : 'none';
-      });
-      btn.parentElement.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
-      btn.classList.add('active');
-    };
-
-    let WORDLE_ANSWER = null, WORDLE_TRIES = 0;
-    function getChosung(str) {
-      const CHO = ['ㄱ','ㄲ','ㄴ','ㄷ','ㄸ','ㄹ','ㅁ','ㅂ','ㅃ','ㅅ','ㅆ','ㅇ','ㅈ','ㅉ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
-      return Array.from(str).map(ch => {
-        const code = ch.charCodeAt(0) - 44032;
-        return (code >= 0 && code <= 11171) ? CHO[Math.floor(code / 588)] : ch;
-      }).join('');
-    }
-
-    window.initYouthWordle = function () {
-      const mode = document.getElementById('wordleModeSelect').value;
-      const pool = mode === 'ALL' ? STATE.members : STATE.members.filter(m => m['목장'] === mode);
-      document.getElementById('wordleMemberDatalist').innerHTML = pool.map(m => `<option value="${m['이름']}">`).join('');
-      WORDLE_ANSWER = pool.length ? pool[Math.floor(Math.random() * pool.length)] : null;
-      WORDLE_TRIES = 0;
-      document.getElementById('wordleBoard').innerHTML = '';
-      document.getElementById('wordleResultMsg').textContent = '';
-      document.getElementById('wordleGuessInput').value = '';
-    };
-
-    window.submitWordleGuess = function () {
-      if (!WORDLE_ANSWER) return alert('명단 데이터가 부족합니다.');
-      const guessName = document.getElementById('wordleGuessInput').value.trim();
-      const guess = STATE.members.find(m => m['이름'] === guessName);
-      if (!guess) return alert('목록에 있는 청년 이름을 정확히 선택해 주세요.');
-
-      WORDLE_TRIES++;
-      const ans = WORDLE_ANSWER;
-      const grpClass = guess['목장'] === ans['목장'] ? 'w-green' : 'w-gray';
-      const roleClass = guess['직분'] === ans['직분'] ? 'w-green' : 'w-gray';
-      const gMon = guess['생년월일'] ? Number(guess['생년월일'].split('-')[1]) : 0;
-      const aMon = ans['생년월일'] ? Number(ans['생년월일'].split('-')[1]) : 0;
-      let monClass = 'w-gray', monText = gMon ? `${gMon}월` : '-';
-      if (gMon && aMon) {
-        if (gMon === aMon) monClass = 'w-green';
-        else if (Math.abs(gMon - aMon) <= 2) { monClass = 'w-yellow'; monText += gMon < aMon ? ' ▲' : ' ▼'; }
-      }
-      const gCho = getChosung(guess['이름']), aCho = getChosung(ans['이름']);
-      let choClass = gCho === aCho ? 'w-green' : (Array.from(gCho).some(c => aCho.includes(c)) ? 'w-yellow' : 'w-gray');
-
-      document.getElementById('wordleBoard').insertAdjacentHTML('beforeend', `
-        <div style="font-size:12px; font-weight:700; margin-top:6px;">#${WORDLE_TRIES} ${guess['이름']}</div>
-        <div class="wordle-row">
-          <div class="w-tile ${grpClass}">${guess['목장']}</div>
-          <div class="w-tile ${roleClass}">${guess['직분']}</div>
-          <div class="w-tile ${monClass}">${monText}</div>
-          <div class="w-tile ${choClass}">${gCho}</div>
-        </div>
-      `);
-      document.getElementById('wordleGuessInput').value = '';
-
-      if (guess['이름'] === ans['이름']) {
-        document.getElementById('wordleResultMsg').innerHTML = `🎉 정답입니다! (${WORDLE_TRIES}번 만에 성공) · ${ans['이름']} (${ans['친해지기정보'] || '반가워요!'})`;
-      } else if (WORDLE_TRIES >= 6) {
-        document.getElementById('wordleResultMsg').innerHTML = `😅 아쉽네요! 정답은 <strong>${ans['이름']} (${ans['목장']})</strong> 입니다.`;
-      }
-    };
-
-    let SW_TARGET = 7.77, SW_MODE = 'fixed', SW_RUNNING = false, SW_START = 0, SW_RAF = null;
-    window.setStopwatchMode = function (mode) {
-      SW_MODE = mode; SW_RUNNING = false; cancelAnimationFrame(SW_RAF);
-      SW_TARGET = mode === 'fixed' ? 7.77 : Number((Math.random() * 9 + 1).toFixed(2));
-      document.getElementById('swTargetDisplay').textContent = `목표 시간: ${SW_TARGET.toFixed(2)}초`;
-      document.getElementById('swTimerText').textContent = '0.00초';
-      document.getElementById('swHintText').textContent = '터치하면 시작합니다!';
-      document.getElementById('swModeFixed').className = mode === 'fixed' ? 'btn btn-primary btn-sm' : 'btn btn-outline btn-sm';
-      document.getElementById('swModeRandom').className = mode === 'random' ? 'btn btn-primary btn-sm' : 'btn btn-outline btn-sm';
-    };
-
-    window.toggleStopwatch = function () {
-      if (!SW_RUNNING) {
-        if (SW_MODE === 'random') {
-          SW_TARGET = Number((Math.random() * 9 + 1).toFixed(2));
-          document.getElementById('swTargetDisplay').textContent = `목표 시간: ${SW_TARGET.toFixed(2)}초`;
-        }
-        SW_RUNNING = true; SW_START = performance.now();
-        document.getElementById('swHintText').textContent = '목표 시간에 맞춰 다시 터치하세요!';
-        const tick = () => {
-          if (!SW_RUNNING) return;
-          const elapsed = (performance.now() - SW_START) / 1000;
-          document.getElementById('swTimerText').textContent = elapsed > SW_TARGET * 0.35 ? '🙈 ??.??초' : elapsed.toFixed(2) + '초';
-          SW_RAF = requestAnimationFrame(tick);
-        };
-        tick();
-      } else {
-        SW_RUNNING = false; cancelAnimationFrame(SW_RAF);
-        const finalSec = (performance.now() - SW_START) / 1000;
-        const diff = (finalSec - SW_TARGET).toFixed(2);
-        document.getElementById('swTimerText').textContent = `${finalSec.toFixed(2)}초`;
-        document.getElementById('swHintText').innerHTML = `목표 ${SW_TARGET.toFixed(2)}초 | 오차: <strong>${diff >= 0 ? '+' + diff : diff}초</strong> (터치 시 재시작)`;
-      }
-    };
-
-    let RX_STATE = 'idle', RX_TIMER = null, RX_GO_TIME = 0;
-    window.handleReactionClick = function () {
-      const pad = document.getElementById('rxPad'), main = document.getElementById('rxMainText'), sub = document.getElementById('rxSubText');
-      if (RX_STATE === 'idle' || RX_STATE === 'done') {
-        RX_STATE = 'waiting'; pad.style.background = '#fee2e2'; pad.style.borderColor = '#ef4444';
-        main.style.color = '#dc2626'; main.textContent = '기다리세요...'; sub.textContent = '초록색이 되면 바로 터치!';
-        RX_TIMER = setTimeout(() => {
-          RX_STATE = 'ready'; RX_GO_TIME = performance.now();
-          pad.style.background = '#dcfce7'; pad.style.borderColor = '#10b981';
-          main.style.color = '#059669'; main.textContent = '지금 터치!!';
-        }, 1500 + Math.random() * 2500);
-      } else if (RX_STATE === 'waiting') {
-        clearTimeout(RX_TIMER); RX_STATE = 'done'; main.textContent = '⚠️ 너무 빨랐어요!'; sub.textContent = '터치해서 다시 시도';
-      } else if (RX_STATE === 'ready') {
-        const ms = Math.round(performance.now() - RX_GO_TIME); RX_STATE = 'done';
-        pad.style.background = 'var(--primary-soft)'; pad.style.borderColor = 'var(--primary)';
-        main.style.color = 'var(--primary)'; main.textContent = `${(ms / 1000).toFixed(3)}초 (${ms}ms)`;
-        sub.textContent = '터치하면 다시 도전합니다';
-      }
-    };
-
-    let BOMB_INDEX = 0, BOMB_OVER = false;
-    window.initBombGame = function () {
-      BOMB_INDEX = Math.floor(Math.random() * 12); BOMB_OVER = false;
-      document.getElementById('bombStatus').textContent = '';
-      document.getElementById('bombGrid').innerHTML = Array.from({ length: 12 }, (_, i) =>
-        `<button class="bomb-btn" onclick="pressBombBtn(this, ${i})">${i + 1}</button>`
-      ).join('');
-    };
-
-    window.pressBombBtn = function (btn, idx) {
-      if (BOMB_OVER || btn.disabled) return;
-      btn.disabled = true;
-      if (idx === BOMB_INDEX) {
-        BOMB_OVER = true; btn.classList.add('boom'); btn.textContent = '💥';
-        document.getElementById('bombStatus').innerHTML = '<span style="color:var(--danger);">💥 펑!! 폭탄이 터졌습니다!</span>';
-      } else { btn.classList.add('safe'); btn.textContent = '✅'; }
     };
     
     /* ==================== [JS 30. 리더십 전용 탭 렌더링 · 출결 브리핑 · 목양 통계 · 심방 관리] ==================== */
@@ -4553,18 +3176,9 @@
     loadAllData().then(() => {
       const params = new URLSearchParams(window.location.search);
       const targetTab = params.get('tab');
-      const targetFlash = params.get('flash');
 
       if (targetTab && document.getElementById('tab-' + targetTab)) {
         switchTab(targetTab);
-        if (targetTab === 'prayer' && targetFlash) {
-          const cardEl = document.getElementById('flash-card-' + targetFlash);
-          if (cardEl) {
-            cardEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            cardEl.style.borderColor = 'var(--primary)';
-            cardEl.style.boxShadow = '0 0 0 3px var(--primary-soft)';
-          }
-        }
         return;
       }
 
@@ -4727,540 +3341,6 @@
         renderBulkMemberTable();
       } catch (e) {
         alert('⚠️ 일괄 저장 중 오류가 발생했습니다: ' + e.message);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    /* ==================== [JS 36. 익명건의함 시스템 (카테고리 · 권한 필터 · 쌍방향 스레드)] ==================== */
-    const SUGGESTION_TAGS = [
-      {
-        key: '⛪ 비전마을 공동체',
-        desc: '청년부 전반의 운영, 분위기, 목장 생활 등 공동체에 바라는 점을 자유롭게 적어주세요. (사이트 기능 건의 제외)'
-      },
-      {
-        key: '🙏 목사님께',
-        desc: '담당 목사님께 전하고 싶은 말씀, 신앙·설교 관련 제안, 혹은 개인적으로 건의하고 싶은 내용을 적어주세요. (담당 목사님만 열람 가능)'
-      },
-      {
-        key: '🎶 예배 · 찬양',
-        desc: '주일 청년부 예배 순서, 찬양 선곡, 음향·자막 환경 등 예배와 관련된 의견을 적어주세요.'
-      },
-      {
-        key: '💡 모임 · 행사 제안',
-        desc: '수련회, 아웃팅, 특강, 소모임 등 청년부에서 함께 해보고 싶은 새로운 프로그램이나 아이디어를 적어주세요.'
-      },
-      {
-        key: '🛠️ 사이트 개선',
-        desc: '비전마을 웹사이트의 오류(버그) 제보나, 새로 추가되었으면 하는 편리한 기능을 적어주세요. (사이트 관리자 열람)'
-      }
-    ];
-
-    let SELECTED_SUG_TAG = SUGGESTION_TAGS[0].key;
-
-    // 기기 고유 익명 ID (개인식별 정보 미포함)
-    function getAnonymousDeviceId() {
-      let devId = localStorage.getItem('vv_anon_device_id');
-      if (!devId) {
-        devId = 'DEV_' + Date.now() + '_' + Math.random().toString(36).slice(2, 10);
-        localStorage.setItem('vv_anon_device_id', devId);
-      }
-      return devId;
-    }
-
-    // 현재 로그인한 리더십 개인 식별 키 (개인별 독립 알림 추적용)
-    function getCurrentLeaderViewerKey() {
-      const a = STATE.auth;
-      if (!a || !a.valid || !a.isLeader) return '';
-      return String(a.id || `${a.name}_${a.role}`).trim();
-    }
-
-    // 현재 리더십이 해당 건의 카테고리를 열람할 권한이 있는지 확인
-    function canCurrentLeaderViewSuggestion(sug) {
-      const a = STATE.auth;
-      if (!a || !a.valid || !a.isLeader) return false;
-      const tag = String(sug['카테고리'] || '');
-      if (tag === '🙏 목사님께') return a.role === '담당목사';
-      if (tag === '🛠️ 사이트 개선') return a.isSuperAdmin === true;
-      return true;
-    }
-
-    // 개인별 미확인 알림 여부 판별
-    function isSuggestionUnreadForCurrentLeader(sug) {
-      if (!canCurrentLeaderViewSuggestion(sug)) return false;
-      const status = String(sug['상태'] || '접수됨');
-      if (['반영됨', '미반영'].includes(status)) return false;
-
-      const viewerKey = getCurrentLeaderViewerKey();
-      if (!viewerKey) return false;
-      let readBy = [];
-      try { readBy = JSON.parse(sug['읽은사람목록JSON'] || '[]'); } catch (e) {}
-      return !readBy.includes(viewerKey);
-    }
-
-    // 상단 '🔒 리더십노트' 탭 버튼에 개인별 미확인 건의 빨간 점 알림 표시
-    function updateLeaderTabAlertBadge() {
-      const unreadCount = (STATE.suggestions || []).filter(isSuggestionUnreadForCurrentLeader).length;
-      const leaderTabBtns = document.querySelectorAll('[data-tab="leader"], #tabBtn-leader');
-      leaderTabBtns.forEach(btn => {
-        let dot = btn.querySelector('.sug-tab-dot');
-        if (unreadCount > 0) {
-          if (!dot) {
-            dot = document.createElement('span');
-            dot.className = 'sug-tab-dot';
-            dot.style.cssText = 'display:inline-block; width:7px; height:7px; background:#ef4444; border-radius:50%; margin-left:4px; vertical-align:middle;';
-            btn.appendChild(dot);
-          }
-        } else if (dot) {
-          dot.remove();
-        }
-      });
-    }
-
-    function getSuggestionStatusBadge(status) {
-      switch (status) {
-        case '확인 중': return '<span class="badge b-blue">👀 확인 중</span>';
-        case '검토중':  return '<span class="badge b-amber">💬 검토중</span>';
-        case '반영됨':  return '<span class="badge b-green">✅ 반영됨</span>';
-        case '미반영':  return '<span class="badge b-red">❌ 미반영</span>';
-        default:        return '<span class="badge" style="background:var(--surface-sub); color:var(--text-muted);">📩 접수됨</span>';
-      }
-    }
-
-    /* ==================== [JS 37. 익명건의함 작성 · 수정 · 삭제 및 홈 화면 조회] ==================== */
-    window.openSuggestionModal = function (editId = '') {
-      document.getElementById('editSugId').value = editId;
-      if (editId) {
-        const target = (STATE.suggestions || []).find(s => (s['_docId'] || s['건의ID']) === editId);
-        if (!target) return;
-        if ((target['상태'] || '접수됨') !== '접수됨') {
-          return alert('리더십이 이미 확인한 건의는 수정할 수 없습니다. 추가 의견 댓글을 이용해 주세요.');
-        }
-        document.getElementById('sugModalTitle').textContent = '✏️ 내 익명 건의 수정하기';
-        SELECTED_SUG_TAG = target['카테고리'] || SUGGESTION_TAGS[0].key;
-        document.getElementById('sugContentInput').value = target['내용'] || '';
-      } else {
-        document.getElementById('sugModalTitle').textContent = '💌 비전마을 익명건의함';
-        SELECTED_SUG_TAG = SUGGESTION_TAGS[0].key;
-        document.getElementById('sugContentInput').value = '';
-      }
-      renderSuggestionTagPills();
-      openModal('suggestionModal');
-    };
-
-    function renderSuggestionTagPills() {
-      document.getElementById('sugTagPills').innerHTML = SUGGESTION_TAGS.map(t => `
-        <button type="button" class="sug-tag-pill ${SELECTED_SUG_TAG === t.key ? 'active' : ''}"
-          onclick="selectSuggestionTag('${t.key}')">${t.key}</button>
-      `).join('');
-      const found = SUGGESTION_TAGS.find(t => t.key === SELECTED_SUG_TAG) || SUGGESTION_TAGS[0];
-      document.getElementById('sugTagDescription').textContent = found.desc;
-    }
-
-    window.selectSuggestionTag = function (tagKey) {
-      SELECTED_SUG_TAG = tagKey;
-      renderSuggestionTagPills();
-    };
-
-    window.submitSuggestion = async function () {
-      const editId = document.getElementById('editSugId').value;
-      const content = document.getElementById('sugContentInput').value.trim();
-      if (!content) return alert('건의 내용을 입력해 주세요.');
-
-      const deviceId = getAnonymousDeviceId();
-      setLoading(true);
-      try {
-        if (editId) {
-          await updateDoc(doc(db, 'Suggestions', editId), {
-            카테고리: SELECTED_SUG_TAG,
-            내용: content,
-            수정일시: nowFormatted()
-          });
-          alert('익명 건의 내용이 수정되었습니다.');
-        } else {
-          const id = 'SUG_' + Date.now();
-          await setDoc(doc(db, 'Suggestions', id), {
-            건의ID: id,
-            기기ID: deviceId,
-            카테고리: SELECTED_SUG_TAG,
-            내용: content,
-            상태: '접수됨',
-            미반영사유: '',
-            읽은사람목록JSON: '[]',
-            의견목록JSON: '[]',
-            노트추가여부: false,
-            등록일시: nowFormatted()
-          });
-          alert('📮 소중한 의견이 익명으로 접수되었습니다! 홈 화면 하단에서 진행 현황을 언제든 확인하실 수 있습니다.');
-        }
-        closeModal('suggestionModal');
-        await loadAllData();
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    window.deleteMySuggestion = async function (docId) {
-      if (!confirm('작성하신 익명 건의를 삭제할까요? (삭제 후 복구할 수 없습니다)')) return;
-      setLoading(true);
-      try {
-        await deleteDoc(doc(db, 'Suggestions', docId));
-        alert('건의가 삭제되었습니다.');
-        await loadAllData();
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    function renderMySuggestions() {
-      const myDevId = getAnonymousDeviceId();
-      const myList = (STATE.suggestions || []).filter(s => s['기기ID'] === myDevId);
-      const area = document.getElementById('homeMySuggestionsArea');
-      const listEl = document.getElementById('homeMySuggestionsList');
-      if (!area || !listEl) return;
-
-      if (!myList.length) {
-        area.style.display = 'none';
-        return;
-      }
-
-      area.style.display = 'block';
-      listEl.innerHTML = myList.map(s => {
-        const docId = s['_docId'] || s['건의ID'];
-        const status = s['상태'] || '접수됨';
-        let comments = [];
-        try { comments = JSON.parse(s['의견목록JSON'] || '[]'); } catch (e) {}
-
-        return `
-          <div class="sug-item-card" style="margin-bottom:8px;">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:6px;">
-              <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-                <span class="badge b-purple">${s['카테고리']}</span>
-                ${getSuggestionStatusBadge(status)}
-              </div>
-              <div style="display:flex; gap:4px;">
-                ${status === '접수됨' ? `<button class="btn btn-outline btn-sm" style="padding:3px 8px; font-size:11.5px;" onclick="openSuggestionModal('${docId}')">수정</button>` : ''}
-                <button class="btn btn-outline btn-sm" style="padding:3px 8px; font-size:11.5px; color:var(--danger);" onclick="deleteMySuggestion('${docId}')">삭제</button>
-              </div>
-            </div>
-
-            <div style="font-size:13.5px; white-space:pre-line; margin-bottom:6px;">${s['내용']}</div>
-            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
-              <span style="font-size:11px; color:var(--text-muted);">${s['등록일시']}</span>
-              <button class="btn btn-outline btn-sm" style="padding:3px 9px; font-size:11.5px;" onclick="addAuthorFollowupComment('${docId}')">
-                💬 추가 의견 남기기
-              </button>
-            </div>
-
-            ${status === '미반영' && s['미반영사유'] ? `
-              <div style="margin-top:8px; background:rgba(239,68,68,0.09); border-left:3px solid var(--danger); padding:8px 10px; border-radius:6px; font-size:12.5px;">
-                <strong style="color:var(--danger);">❌ 미반영 안내 사유:</strong> ${s['미반영사유']}
-              </div>
-            ` : ''}
-
-            ${comments.length ? `
-              <div class="sug-comments-box">
-                ${comments.map(c => `
-                  <div class="sug-comment-row ${c.isAuthor ? 'from-author' : ''}">
-                    <strong>${c.isAuthor ? '🙋 익명 작성자' : `💬 ${c.author}`}:</strong> ${c.text}
-                    <span style="font-size:10.5px; color:var(--text-muted); margin-left:4px;">(${c.time})</span>
-                  </div>
-                `).join('')}
-              </div>
-            ` : ''}
-          </div>
-        `;
-      }).join('');
-    }
-
-    window.addAuthorFollowupComment = async function (docId) {
-      const target = (STATE.suggestions || []).find(s => (s['_docId'] || s['건의ID']) === docId);
-      if (!target) return;
-      const reply = prompt('추가 설명이나 의견을 입력하세요 (익명으로 등록되며 리더십에게 새 의견 알림이 전송됩니다):');
-      if (reply === null || !reply.trim()) return;
-
-      let comments = [];
-      try { comments = JSON.parse(target['의견목록JSON'] || '[]'); } catch (e) {}
-      comments.push({
-        isAuthor: true,
-        author: '익명 작성자',
-        text: reply.trim(),
-        time: nowFormatted()
-      });
-
-      setLoading(true);
-      try {
-        await updateDoc(doc(db, 'Suggestions', docId), {
-          의견목록JSON: JSON.stringify(comments),
-          읽은사람목록JSON: '[]'
-        });
-        alert('추가 의견이 익명으로 등록되었습니다.');
-        await loadAllData();
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    /* ==================== [JS 38. 리더십 전용 익명건의함 처리 및 목사님 사역노트 연동] ==================== */
-    window.renderLeaderSuggestions = function () {
-      const listEl = document.getElementById('leaderSuggestionsList');
-      const unreadBadge = document.getElementById('leaderSugUnreadBadge');
-      if (!listEl) return;
-
-      const filterTag = document.getElementById('leaderSugFilter')?.value || 'ALL';
-      const visibleAll = (STATE.suggestions || []).filter(canCurrentLeaderViewSuggestion);
-      const unreadCount = visibleAll.filter(isSuggestionUnreadForCurrentLeader).length;
-
-      if (unreadBadge) {
-        unreadBadge.style.display = unreadCount > 0 ? 'inline-block' : 'none';
-        unreadBadge.textContent = `미확인 ${unreadCount}건`;
-      }
-
-      const filtered = visibleAll.filter(s => filterTag === 'ALL' || s['카테고리'] === filterTag);
-
-      listEl.innerHTML = filtered.map(s => {
-        const docId = s['_docId'] || s['건의ID'];
-        const status = s['상태'] || '접수됨';
-        const isUnreadForMe = isSuggestionUnreadForCurrentLeader(s);
-        const isPastorTag = s['카테고리'] === '🙏 목사님께';
-        const isPastorUser = STATE.auth?.role === '담당목사';
-        let comments = [];
-        try { comments = JSON.parse(s['의견목록JSON'] || '[]'); } catch (e) {}
-
-        return `
-          <div class="sug-item-card ${isUnreadForMe ? 'sug-unread' : ''}"
-            style="${isUnreadForMe ? 'cursor:pointer;' : ''}"
-            onclick="markSuggestionOpenedByMe('${docId}')">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:6px;">
-              <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
-                <span class="badge b-purple">${s['카테고리']}</span>
-                ${getSuggestionStatusBadge(status)}
-                ${isUnreadForMe ? '<span class="badge b-red">NEW</span>' : ''}
-                <span style="font-size:11.5px; color:var(--text-muted);">${s['등록일시']}</span>
-              </div>
-
-              <div style="display:flex; gap:4px; align-items:center; flex-wrap:wrap;" onclick="event.stopPropagation()">
-                <button class="btn btn-outline btn-sm" style="padding:4px 8px; font-size:11.5px;" onclick="addLeaderSuggestionComment('${docId}')">💬 의견 (${comments.length})</button>
-                <button class="btn btn-success btn-sm" style="padding:4px 8px; font-size:12px;" title="반영됨으로 표시" onclick="setSuggestionDecision('${docId}', '반영됨')">✓</button>
-                <button class="btn btn-danger btn-sm" style="padding:4px 8px; font-size:12px;" title="미반영으로 표시 (사유 입력)" onclick="setSuggestionDecision('${docId}', '미반영')">✕</button>
-
-                ${isPastorTag && isPastorUser ? `
-                  <button class="btn btn-outline btn-sm" style="padding:4px 8px; font-size:11.5px; border-color:var(--leader); color:var(--leader);"
-                    onclick="exportPastorSuggestionToNote('${docId}')">
-                    ${s['노트추가여부'] ? '✅ 노트 추가됨' : '📝 노트에 추가'}
-                  </button>
-                  <button class="btn btn-outline btn-sm" style="padding:4px 8px; font-size:11.5px; color:var(--danger);"
-                    onclick="deletePastorSuggestion('${docId}')">🗑️</button>
-                ` : ''}
-              </div>
-            </div>
-
-            ${isUnreadForMe
-              ? `<div style="background:var(--primary-soft); color:var(--primary); padding:10px 12px; border-radius:8px; font-size:13px; font-weight:700;">
-                  📩 확인하지 않은 건의(또는 새 추가 댓글)가 있습니다. 카드를 터치하면 내용을 열람하고 내 알림을 해제합니다.
-                </div>`
-              : `<div style="font-size:13.5px; white-space:pre-line; margin-bottom:6px;">${s['내용']}</div>`
-            }
-
-            ${status === '미반영' && s['미반영사유'] ? `
-              <div style="margin-top:8px; background:rgba(239,68,68,0.09); border-left:3px solid var(--danger); padding:8px 10px; border-radius:6px; font-size:12.5px;">
-                <strong style="color:var(--danger);">❌ 미반영 사유:</strong> ${s['미반영사유']}
-              </div>
-            ` : ''}
-
-            ${comments.length ? `
-              <div class="sug-comments-box" onclick="event.stopPropagation()">
-                ${comments.map(c => `
-                  <div class="sug-comment-row ${c.isAuthor ? 'from-author' : ''}">
-                    <strong>${c.isAuthor ? '🙋 익명 작성자' : `💬 ${c.author}`}:</strong> ${c.text}
-                    <span style="font-size:10.5px; color:var(--text-muted); margin-left:4px;">(${c.time})</span>
-                  </div>
-                `).join('')}
-              </div>
-            ` : ''}
-          </div>
-        `;
-      }).join('') || '<div style="color:var(--text-muted); font-size:13px;">열람 가능한 익명 건의가 없습니다.</div>';
-    };
-
-    window.markSuggestionOpenedByMe = async function (docId) {
-      const target = (STATE.suggestions || []).find(s => (s['_docId'] || s['건의ID']) === docId);
-      if (!target || !canCurrentLeaderViewSuggestion(target)) return;
-
-      const viewerKey = getCurrentLeaderViewerKey();
-      let readBy = [];
-      try { readBy = JSON.parse(target['읽은사람목록JSON'] || '[]'); } catch (e) {}
-
-      const needAddViewer = viewerKey && !readBy.includes(viewerKey);
-      const isFirstOpen = (target['상태'] || '접수됨') === '접수됨';
-      if (!needAddViewer && !isFirstOpen) return;
-
-      if (needAddViewer) readBy.push(viewerKey);
-
-      const updates = {
-        읽은사람목록JSON: JSON.stringify(readBy)
-      };
-      if (isFirstOpen) {
-        updates['상태'] = '확인 중';
-      }
-
-      await updateDoc(doc(db, 'Suggestions', docId), updates);
-      await loadAllData();
-    };
-
-    window.addLeaderSuggestionComment = async function (docId) {
-      const target = (STATE.suggestions || []).find(s => (s['_docId'] || s['건의ID']) === docId);
-      if (!target || !canCurrentLeaderViewSuggestion(target)) return;
-
-      const reply = prompt('이 건의에 대한 추가 의견이나 답변을 입력하세요 (작성자도 함께 볼 수 있습니다):');
-      if (reply === null || !reply.trim()) return;
-
-      let comments = [];
-      try { comments = JSON.parse(target['의견목록JSON'] || '[]'); } catch (e) {}
-      comments.push({
-        isAuthor: false,
-        author: `${STATE.auth.name} (${STATE.auth.role})`,
-        text: reply.trim(),
-        time: nowFormatted()
-      });
-
-      const viewerKey = getCurrentLeaderViewerKey();
-      let readBy = [];
-      try { readBy = JSON.parse(target['읽은사람목록JSON'] || '[]'); } catch (e) {}
-      if (viewerKey && !readBy.includes(viewerKey)) readBy.push(viewerKey);
-
-      const curStatus = target['상태'] || '접수됨';
-      const nextStatus = ['반영됨', '미반영'].includes(curStatus) ? curStatus : '검토중';
-
-      setLoading(true);
-      try {
-        await updateDoc(doc(db, 'Suggestions', docId), {
-          의견목록JSON: JSON.stringify(comments),
-          읽은사람목록JSON: JSON.stringify(readBy),
-          상태: nextStatus
-        });
-        await loadAllData();
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    async function cleanupCompletedSuggestions() {
-      const allSugs = await fetchCol('Suggestions');
-      const completedAll = allSugs
-        .filter(s => ['반영됨', '미반영'].includes(String(s['상태'] || '')))
-        .sort((a, b) => String(b['처리일시'] || b['등록일시'] || '').localeCompare(String(a['처리일시'] || a['등록일시'] || '')));
-
-      const siteCompleted = completedAll.filter(s => s['카테고리'] === '🛠️ 사이트 개선');
-      const generalCompleted = completedAll.filter(s =>
-        s['카테고리'] !== '🙏 목사님께' && s['카테고리'] !== '🛠️ 사이트 개선'
-      );
-
-      const toDelete = [
-        ...siteCompleted.slice(5),
-        ...generalCompleted.slice(5)
-      ];
-
-      for (const item of toDelete) {
-        const id = item['_docId'] || item['건의ID'];
-        if (id) await deleteDoc(doc(db, 'Suggestions', id));
-      }
-    }
-
-    window.setSuggestionDecision = async function (docId, decision) {
-      const target = (STATE.suggestions || []).find(s => (s['_docId'] || s['건의ID']) === docId);
-      if (!target || !canCurrentLeaderViewSuggestion(target)) return;
-
-      let rejectReason = '';
-      if (decision === '미반영') {
-        const inputReason = prompt('미반영 사유를 반드시 입력해 주세요 (건의 작성자에게 안내됩니다):', target['미반영사유'] || '');
-        if (inputReason === null) return;
-        if (!inputReason.trim()) {
-          return alert('⚠️ 미반영 처리 시에는 이유를 꼭 작성해야 합니다.');
-        }
-        rejectReason = inputReason.trim();
-      } else {
-        if (!confirm('이 건의를 [✅ 반영됨] 상태로 완료 처리할까요?')) return;
-      }
-
-      setLoading(true);
-      try {
-        await updateDoc(doc(db, 'Suggestions', docId), {
-          상태: decision,
-          미반영사유: decision === '미반영' ? rejectReason : '',
-          처리자: `${STATE.auth.name} (${STATE.auth.role})`,
-          처리일시: nowFormatted()
-        });
-        await cleanupCompletedSuggestions();
-        await loadAllData();
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    // 목사님 전용: '🙏 목사님께' 건의를 리더십 사역 노트로 추가
-    window.exportPastorSuggestionToNote = async function (docId) {
-      const target = (STATE.suggestions || []).find(s => (s['_docId'] || s['건의ID']) === docId);
-      if (!target || target['카테고리'] !== '🙏 목사님께' || STATE.auth?.role !== '담당목사') return;
-
-      const confirmMsg = target['노트추가여부']
-        ? '이미 사역 노트에 추가된 건의입니다. 한 번 더 등록할까요? (등록 시 리더십 전체가 회의록에서 내용을 함께 열람할 수 있습니다)'
-        : '이 건의 내용과 목사님의 의견을 [사역 노트]에 추가할까요?\n(※ 등록 시 목자·디렉터 등 리더십 전체가 사역 노트에서 함께 볼 수 있습니다)';
-      if (!confirm(confirmMsg)) return;
-
-      const extraMemo = prompt('사역 노트에 함께 남길 목사님 추가 메모가 있다면 입력해 주세요 (없으면 그냥 확인을 누르세요):', '');
-      if (extraMemo === null) return;
-
-      let comments = [];
-      try { comments = JSON.parse(target['의견목록JSON'] || '[]'); } catch (e) {}
-
-      const commentText = comments.length
-        ? comments.map(c => `- ${c.isAuthor ? '익명 작성자' : c.author}: ${c.text}`).join('\n')
-        : '(등록된 댓글 없음)';
-
-      const fullNoteBody = [
-        `[청년 익명 건의 내용 (${target['등록일시'] || ''})]`,
-        target['내용'] || '',
-        '',
-        `[건의 스레드 의견]`,
-        commentText,
-        extraMemo.trim() ? `\n[목사님 사역 노트 메모]\n${extraMemo.trim()}` : ''
-      ].join('\n').trim();
-
-      setLoading(true);
-      try {
-        const noteId = 'NOTE_' + Date.now();
-        await setDoc(doc(db, 'LeaderNotes', noteId), {
-          노트ID: noteId,
-          카테고리: '📢 목양 공지',
-          제목: `[익명건의] 🙏 목사님께 전달된 건의 (${String(target['등록일시'] || todayFormatted()).slice(0, 10)})`,
-          내용: fullNoteBody,
-          작성자: `${STATE.auth.name} (${STATE.auth.role})`,
-          확인목자목록: JSON.stringify([STATE.auth.name]),
-          등록일시: nowFormatted()
-        });
-
-        await updateDoc(doc(db, 'Suggestions', docId), {
-          노트추가여부: true
-        });
-
-        alert('📝 건의 내용과 목사님 의견이 리더십 사역 노트에 추가되었습니다!');
-        await loadAllData();
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    window.deletePastorSuggestion = async function (docId) {
-      const target = (STATE.suggestions || []).find(s => (s['_docId'] || s['건의ID']) === docId);
-      if (!target || target['카테고리'] !== '🙏 목사님께' || STATE.auth?.role !== '담당목사') return;
-      if (!confirm('이 [🙏 목사님께] 건의 내역을 영구 삭제할까요? (삭제 후에는 복구할 수 없습니다)')) return;
-
-      setLoading(true);
-      try {
-        await deleteDoc(doc(db, 'Suggestions', docId));
-        alert('건의 내역이 삭제되었습니다.');
-        await loadAllData();
       } finally {
         setLoading(false);
       }
