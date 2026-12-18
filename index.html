@@ -1824,7 +1824,7 @@
       }
       /* ▲▲▲ [기능 추가: 홈 화면 당일 생일자 상단 강조 표시] 끝 ▲▲▲ */
     
-    /* ==================== [JS 14. 명단 정렬 및 목장 필터 옵션 세팅] ==================== */
+        /* ==================== [JS 14. 명단 정렬 및 목장 필터 옵션 세팅] ==================== */
     function sortMembersByRoleAndName(list) {
       const roleOrder = { '담당목사': 0, '디렉터': 1, '목자': 2, '준목자': 3, '목원': 4, '새가족': 5 };
       return [...list].sort((a, b) => {
@@ -1835,7 +1835,7 @@
       });
     }
 
-    function populateGroupSelects() {
+    window.populateGroupSelects = function () {
       const groups = ['전체', ...new Set(STATE.members.map(m => m['목장']).filter(Boolean))].sort((a, b) => a === '전체' ? -1 : a.localeCompare(b, 'ko'));
       document.getElementById('groupFilterPills').innerHTML = groups.map(g =>
         `<button class="pill ${STATE.selectedGroupFilter === g ? 'active' : ''}" onclick="setGroupFilter('${g}')">${g}</button>`
@@ -1853,7 +1853,7 @@
       }
 
       document.getElementById('allMemberDatalist').innerHTML = STATE.members.map(m => `<option value="${m['이름']}">`).join('');
-    }
+    };
 
     window.setGroupFilter = function (g) {
       STATE.selectedGroupFilter = g;
