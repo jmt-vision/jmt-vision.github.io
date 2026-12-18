@@ -1514,15 +1514,15 @@
         }
 
         // 전체 UI 렌더링 실행
-        applyRoleUI();
-        updateScheduleRedDot();
-        populateGroupSelects();
-        renderHome();
-        renderMembers();
-        renderCalendar();
-        renderNewcomers();
-        loadPlaygroundGroupMembers();
-        if (auth.valid && auth.isLeader) renderLeadershipTab();
+         applyRoleUI();
+         updateScheduleRedDot();
+         if (typeof populateGroupSelects === 'function') populateGroupSelects();
+         renderHome();
+         renderMembers();
+         renderCalendar();
+         renderNewcomers();
+         loadPlaygroundGroupMembers();
+         if (auth.valid && auth.isLeader) renderLeadershipTab();
       } finally {
         setLoading(false);
       }
@@ -1823,6 +1823,7 @@
         bdayBox.innerHTML = todayBannerHtml + monthBadgesHtml;
       }
       /* ▲▲▲ [기능 추가: 홈 화면 당일 생일자 상단 강조 표시] 끝 ▲▲▲ */
+    }
     
         /* ==================== [JS 14. 명단 정렬 및 목장 필터 옵션 세팅] ==================== */
     function sortMembersByRoleAndName(list) {
