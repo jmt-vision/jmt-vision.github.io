@@ -2691,12 +2691,6 @@
     };
 
     /* ==================== [JS 28. 놀이터: 목장별 게임 (원판 룰렛 · 제비뽑기 · 발표순서)] ==================== */
-      document.getElementById('pg-group').style.display = mode === 'group' ? 'block' : 'none';
-      document.getElementById('pg-all').style.display = mode === 'all' ? 'block' : 'none';
-      document.getElementById('pgTabGroupBtn').className = mode === 'group' ? 'btn btn-primary' : 'btn btn-outline';
-      document.getElementById('pgTabAllBtn').className = mode === 'all' ? 'btn btn-primary' : 'btn btn-outline';
-    };
-
     window.loadPlaygroundGroupMembers = function () {
       const grp = document.getElementById('pgGroupSelect').value;
       const list = sortMembersByRoleAndName(STATE.members.filter(m => m['목장'] === grp));
